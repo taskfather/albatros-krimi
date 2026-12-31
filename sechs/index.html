@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Sechs Richtige</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#16203a">
+<meta property="og:title" content="Sechs Richtige"><meta property="og:description" content="Ein Krimi für sechs. Dein Link ist geheim, zeig ihn niemandem.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16203a;--card:#f6efe3;--hot:#ffc93c;--soft:#55607a;--red:#c8321f;--line:#b9a98f;--text:"Atkinson Hyperlegible",system-ui,sans-serif;--kopf:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 var(--text);overflow-x:clip;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--kopf);line-height:1.12;text-wrap:balance}h1{font-size:clamp(40px,12vw,60px);font-weight:800;margin:0 0 .3em}h2{font-size:clamp(28px,8vw,38px);margin:0 0 .4em}h3{font-size:23px;margin:1.5em 0 .4em}
+p{margin:0 0 .8em}main{max-width:680px;margin:auto;padding:22px 18px 120px}
+button,.btn{font:700 20px/1.25 var(--text);min-height:56px;padding:12px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+button.go,button.mine{background:var(--hot);width:100%;font-size:22px;min-height:64px;margin-top:14px}button.wide{width:100%;margin-top:12px}button.q{background:none;text-decoration:underline;padding-inline:0;display:block;margin-top:8px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;padding-top:15px}.card button{width:100%;margin-top:8px;background:#fff;border:2px solid var(--line)}.card button.mine{background:var(--hot);border:0}
+a.zur{color:var(--ink);display:inline-block;min-height:44px;padding-top:9px;margin-top:20px}
+:focus-visible{outline:3px solid #0d6e9e;outline-offset:3px}
+input,select,textarea{font:400 20px/1.4 var(--text);width:100%;min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;margin-bottom:14px}label span{display:block;margin-bottom:5px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}.card h3{margin:0 0 .3em}.card p:last-child{margin-bottom:0}.card.me{background:#fff;border:3px solid var(--ink)}
+.man{display:grid;grid-template-columns:44px 1fr;gap:14px}.man svg{width:44px}.mot{color:var(--soft);font-size:18px}.ein{color:#a5260f}
+.soft{color:var(--soft)}.msg{min-height:1.4em;font-weight:700;color:#a5260f;margin-top:10px}
+.hero{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;margin-bottom:16px}.hero svg{width:76px}.hero h2{margin:0 0 .1em}.hero p{margin:0}
+.chat{background:#d9f7e4;border-radius:4px 18px 18px 18px;padding:14px 18px;margin:0 28px 0 0}.chat b{color:#1c6b45}.chat p{margin:4px 0 0}
+dl{margin:0 0 .8em}dt{font-weight:700;color:#a5260f}dd{margin:0 0 10px}ol{margin:0;padding-left:1.2em}li+li{margin-top:10px}
+.bd{display:inline-block;margin:0 0 .5em;padding:5px 13px;border-radius:99px;font-weight:700;font-size:18px;color:#fff}.card p.bd:last-child{margin:0}.bd.w{background:#1c6b45}.bd.l{background:#b92b12}.bd.f{background:#7a5200}
+.map{display:block;width:100%;max-width:520px;margin:16px auto}.map text{font:700 14px var(--text);text-anchor:middle}.map [data-room]{cursor:pointer}
+.sus{width:100%;display:grid;grid-template-columns:44px 1fr;gap:12px;text-align:start;font-weight:400;margin:8px 0;align-items:center}.sus svg{width:44px}.sus b{display:block;font-size:21px}.sus.on{background:var(--hot)}
+.steps{display:flex;gap:6px;margin:0 0 16px}.steps i{flex:1;height:7px;background:#ddd3c2;border-radius:4px}.steps i.on{background:var(--ink)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:9px}
+.net{margin:0 0 14px;font-size:17px;color:var(--soft)}.net::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#d6452b;margin-right:8px}.net.on::before{background:#1fa35c}.net .q{display:inline;min-height:44px;font-size:17px;padding:0;margin:0}.ok{font-weight:700;font-size:22px;margin-top:16px}.st{margin-top:12px;color:var(--soft)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,auto);background:var(--ink);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));gap:3px}#nav[hidden]{display:none}#nav button{padding:8px 1px;font-size:clamp(14px,4.4vw,17px);white-space:nowrap;background:none;color:#fff;border-radius:9px}#nav [aria-current]{background:var(--hot);color:var(--ink)}
+#pic{display:block;width:100%;height:min(44vh,390px)}#pic.small{height:84px}
+#qr{width:min(100vw - 20px,480px);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:18px;padding:20px 16px;color:var(--ink);text-align:center}#qr::backdrop{background:#0c1220e6}#qr canvas{display:block;width:100%;max-width:min(400px,62dvh);margin:0 auto 10px;image-rendering:pixelated}
+@media (max-width:350px){.man h3{font-size:20px}.man{gap:10px}.card{padding:15px}}[data-on]{margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.card.spur{background:var(--ink);color:#fff}
+.zoff{background:#ffe1d9}
+.wo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px}.wo h4{grid-column:1/-1;margin:0;font:700 20px/1.2 var(--kopf)}.wo label{margin:0}.wo label span{font-size:16px;color:var(--soft);margin:0}.wo select{padding:6px 4px;font-size:16px;min-height:52px}.wo select.rot{background:#ffd0c6;border-color:var(--red);border-width:3px}.wo select.gelb{background:#ffe9a8;border-color:#a87900;border-width:3px}
+.map text{fill:#16203a}.map .s{font-size:13px}.map .k{font-size:12.500px;fill:#fff}
+</style></head><body>
+<svg id="pic" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Eine eingeschneite Berghütte bei Nacht, daneben ein umgeknickter Sendemast">
+<path fill="#16203a" d="M-400-300h1200v580H-400z"/><circle cx="330" cy="48" r="20" fill="#fff3c9"/><circle cx="338" cy="43" r="18" fill="#16203a"/>
+<path fill="#2a3a63" d="M-400 190L-250 80l90 70 120-110 110 100 70-60 90 90 80-70 110 90 130-120 150 110v90H-400z"/><path fill="#fff" opacity=".9" d="M-40 40l34 31-20 4-14-10-16 14-16-10zM140 80l24 24-16 2-10-8-12 8-10-4zM330 0"/>
+<path fill="#e9f0fa" d="M-400 214q120-26 240-8t240-6 240 4 240-8 240 10v74H-400z"/>
+<path fill="#8a5a34" d="M126 146h132v70H126z"/><path stroke="#6d4525" stroke-width="2" d="M126 160h132M126 174h132M126 188h132M126 202h132"/><path fill="#fff" d="M112 150l80-62 80 62-10 8-70-52-70 52z"/><path fill="#fff" d="M222 84h16v28l-16-12z"/><path fill="#5b3a20" d="M225 92h10v20l-10-8z"/>
+<path fill="#ffc93c" d="M140 166h26v24h-26zM216 166h26v24h-26zM184 124h16v14h-16z"/><path stroke="#16203a" stroke-width="2.500" d="M153 166v24M140 178h26M229 166v24M216 178h26"/><path fill="#16203a" d="M180 176h22v40h-22z"/>
+<path fill="#e9f0fa" d="M-400 224q100-14 200-4t200-6 200 6 200-6 200 6 200-4v64H-400z"/>
+<g stroke="#c9d5e8" stroke-width="4" fill="none" stroke-linecap="round"><path d="M318 222l-10-44"/><path d="M308 178l46-22M326 169l4 12M342 162l4 12"/></g><path stroke="#c8321f" stroke-width="6" stroke-linecap="round" d="M352 134l16 16M368 134l-16 16"/>
+<g fill="#fff"><circle cx="40" cy="60" r="2.500"/><circle cx="82" cy="110" r="2"/><circle cx="120" cy="36" r="2.500"/><circle cx="272" cy="100" r="2"/><circle cx="250" cy="40" r="2.500"/><circle cx="386" cy="110" r="2.500"/><circle cx="20" cy="140" r="2"/><circle cx="-60" cy="90" r="2.500"/><circle cx="460" cy="60" r="2.500"/><circle cx="160" cy="66" r="2"/></g>
+<g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="13" text-anchor="middle"><g fill="#c8321f"><circle cx="35" cy="238" r="14"/></g><g fill="#0d6e9e"><circle cx="69" cy="242" r="14"/></g><g fill="#1f7a45"><circle cx="103" cy="238" r="14"/></g><g fill="#a3298a"><circle cx="289" cy="240" r="14"/></g><g fill="#8a5a00"><circle cx="323" cy="243" r="14"/></g><g fill="#4b3fb0"><circle cx="357" cy="239" r="14"/></g><g fill="#fff"><circle cx="35" cy="238" r="9"/><circle cx="69" cy="242" r="9"/><circle cx="103" cy="238" r="9"/><circle cx="289" cy="240" r="9"/><circle cx="323" cy="243" r="9"/><circle cx="357" cy="239" r="9"/></g><g fill="#16203a"><text x="35" y="242.500">1</text><text x="69" y="246.500">2</text><text x="103" y="242.500">3</text><text x="289" y="244.500">4</text><text x="323" y="247.500">5</text><text x="357" y="243.500">6</text></g></g></svg>
+<main id="app"></main><nav id="nav" aria-label="Bereiche" hidden></nav>
+<dialog id="qr"></dialog>
+<script src="../mqtt.min.js" defer></script><script src="../qrcode.min.js" defer></script>
+<script>
+{
+/*deal*/
+// Sechs Personen, drei Uhrzeiten (0 = 22 Uhr, 1 = 22:30 Uhr Mord, 2 = 23 Uhr Diebstahl), sechs Räume, dazu Norberts Kammer
+const PN=6,ALLE=[0,1,2,3,4,5],RN=3,RAUM=['stu','kue','kel','sch','bad','dac'],KAM=6;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// Wer war mit i zur Zeit t im selben Raum?
+const mit=(d,t,i)=>ALLE.filter(x=>x!==i&&d.pos[t][x]===d.pos[t][i]);
+const unb=(d,i)=>i!==d.m&&i!==d.f;
+// Soll i zur Zeit t lügen? Unbescholtene nur bei ihrer Heimlichkeit. Mörder und Dieb auch in der Kammer und dort, wo die Spur auf sie zeigt und kein ehrlicher Zeuge sie gesehen hat
+const zeuge=(d,t,i)=>mit(d,t,i).some(x=>unb(d,x)&&d.s[x]!==t);
+const luegt=(d,i,t)=>d.s[i]===t||(!unb(d,i)&&(d.pos[t][i]===KAM||((i===d.m?t!==1:t===1)&&!zeuge(d,t,i))));
+// Was i laut Tipp sagt: Raum und wen er bemerkt hat
+const sagt=(d,i,t)=>luegt(d,i,t)?{r:d.ali[t][i],w:[]}:{r:d.pos[t][i],w:mit(d,t,i)};
+// Passt die Annahme "M ist der Mörder, F der Dieb" zu allem, was bis Runde R bekannt ist?
+// Streng: Was der echte Mörder und der echte Dieb sagen, zählt hier gar nicht. Sie dürfen also beliebig lügen.
+const passt=(d,M,F,R=RN)=>{const A=ALLE.filter(i=>i!==M&&i!==F&&unb(d,i)).map(i=>[0,1,2].map(t=>sagt(d,i,t)));
+ const muss=[[0,M,d.X],[1,M,KAM],[1,F,d.Z],[2,F,KAM],[2,M,d.Y]].filter(q=>q[0]<R);
+ for(const [t,p,r] of muss)for(const a of A)if(a[t].w.includes(p)&&a[t].r!==r)return false;
+ // Höchstens eine eigene Uhrzeit ist gelogen, und nur eine, zu der niemand genannt wurde
+ return A.every(a=>[-1,0,1,2].some(l=>(l<0||(l<R&&!a[l].w.length))&&muss.every(([t,p,r])=>t===l||a[t].r!==r||a[t].w.includes(p))))};
+const PAARE=ALLE.flatMap(M=>ALLE.filter(F=>F!==M).map(F=>[M,F]));
+const offen=(d,R)=>PAARE.filter(([M,F])=>passt(d,M,F,R));
+const versch=(l,k)=>new Set(l.map(p=>p[k])).size;
+// Direkter Widerspruch zur Zeit t: x lügt, y war im selben Raum und sagt die Wahrheit
+const krach=(d,t)=>ALLE.flatMap(x=>luegt(d,x,t)?mit(d,t,x).filter(y=>!luegt(d,y,t)).map(y=>[x,y]):[]);
+const deal=(c,seed)=>{const R=rng(seed),n=k=>Math.floor(R()*k),mix=l=>{const a=[...l];for(let i=a.length;i-->1;){const j=n(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+ const [m,f]=mix(ALLE);let d,K;
+ for(;;){const pos=[0,1,2].map(()=>ALLE.map(()=>n(6)));pos[1][m]=KAM;pos[2][f]=KAM;
+  // Jeder wechselt jedes Mal den Raum. Die drei Spuren zeigen auf drei verschiedene Räume, und nie steht dort nur eine Person
+  if(ALLE.some(i=>pos[0][i]===pos[1][i]||pos[1][i]===pos[2][i]))continue;
+  d={m,f,pos,X:pos[0][m],Z:pos[1][f],Y:pos[2][m]};if(new Set([d.X,d.Y,d.Z]).size<3||!mit(d,0,m).length||!mit(d,1,f).length||!mit(d,2,m).length)continue;
+  if([0,1,2].some(t=>RAUM.some((_,r)=>ALLE.filter(i=>pos[t][i]===r).length>3)))continue;
+  // Jeder macht genau eine Heimlichkeit, zwei pro Uhrzeit. In jedem Raum höchstens zwei
+  do d.s=mix([0,0,1,1,2,2]);while(d.s[m]===1||d.s[f]===2);
+  const orte=ALLE.map(i=>pos[d.s[i]][i]);if(RAUM.some((_,r)=>orte.filter(o=>o===r).length>2))continue;
+  // Falsches Alibi: möglichst ein leerer Raum, den sonst keiner nennt, nie der Raum einer Spur
+  const sp=[d.X,d.Z,d.Y];d.ali=[0,1,2].map(()=>Array(6).fill(-1));
+  [0,1,2].forEach(t=>{const g=[];for(const i of mix(ALLE))if(luegt(d,i,t)){const kost=r=>(r===sp[t]?9:0)+4*ALLE.filter(x=>pos[t][x]===r).length+3*g.filter(x=>x===r).length;const r=mix([0,1,2,3,4,5]).filter(r=>r!==pos[t][i]).sort((a,b)=>kost(a)-kost(b))[0];d.ali[t][i]=r;g.push(r)}});
+  K=[0,1,2].map(t=>krach(d,t));if(K.some(k=>!k.length)||new Set(K.flat(2)).size<6)continue;
+  const o=offen(d,3);if(o.length!==1)continue;const o2=offen(d,2);if(versch(o2,0)<3||versch(o2,1)<3)continue;break}
+ // Duell je Runde: ein echter Widerspruch, möglichst jedes Mal andere Leute
+ const da=new Set();d.duell=K.map(k=>{const x=mix(k).sort((a,b)=>a.filter(q=>da.has(q)).length-b.filter(q=>da.has(q)).length)[0];x.forEach(q=>da.add(q));return x});
+ // Heimlichkeiten: zwei Texte je Raum, Tätigkeiten: zwei Texte je Raum
+ const wahl=RAUM.map(()=>mix([0,1])),nr=RAUM.map(()=>0);d.tat=ALLE.map(i=>{const r=pos_(d,i);return r*2+wahl[r][nr[r]++]});
+ d.akt=[0,1,2].map(()=>ALLE.map(()=>n(2)));[0,1,2].forEach(t=>RAUM.forEach((_,r)=>{const da=ALLE.filter(i=>d.pos[t][i]===r);if(da.length>1){d.akt[t][da[0]]=0;d.akt[t][da[1]]=1}}));
+ d.buch=mix(ALLE);d.auf=mix([...Array(12).keys()]);return d};
+const pos_=(d,i)=>d.pos[d.s[i]][i];
+/*end*/
+/* Sechs Richtige: alle Texte. {0}..{5} = Spielername. Gerader Index = Mann, ungerader = Frau. */
+const GAME={id:'sechs',titel:'Sechs Richtige',PN:6,zahl:'sechs',opfer:'Norbert',datei:'Sechs-Richtige'};
+const W=i=>i%2===1;
+const ROLES=[
+{t:'Heimwerker',job:'bohrt am liebsten am Sonntag',pub:'Er hat beim Bohren die Wasserleitung getroffen. Der Schaden kostet 80.000 Euro.'},
+{t:'Yogalehrerin',job:'singt jeden Morgen um sechs',pub:'Sie hat schon ein Yogahaus in Portugal angezahlt.'},
+{t:'Schlagzeuger',job:'übt mitten in der Nacht',pub:'Er hat sich schon ein vergoldetes Schlagzeug bestellt.'},
+{t:'Maklerin',job:'will das ganze Haus verkaufen',pub:'Sie hat hohe Schulden, weil niemand ihre Villa kaufen will.'},
+{t:'Finanzbeamter',job:'kontrolliert sogar die Mülltonnen',pub:'Er hat schon gekündigt, mit einem sehr frechen Brief.'},
+{t:'Kioskbesitzerin',job:'nimmt alle Pakete an',pub:'Sie hat ihren Kiosk schon verkauft und eine Weltreise gebucht.'}];
+const ICH=[
+{msg:'Samstag Hütte. Gewinn feiern. Bring kein Werkzeug mit!',warum:'Du hast beim Bohren die Hauptwasserleitung getroffen. Der Schaden kostet 80.000 Euro. Ohne den Gewinn bist du erledigt.',wer:'Du bist hilfsbereit, laut und hältst jedes Problem für eine lockere Schraube.',spiel:'Klopf auf Möbel und sag: „Das hätte ich stabiler gebaut.“',an:'Du hast sofort die quietschende Tür zum Schlafraum repariert. Seitdem quietscht sie doppelt so laut.',essen:'Norbert sagte, du hättest in acht Jahren nichts repariert, das danach noch ging.',frueh:'Du hast als Erster an Norberts Tür geklopft. Danach war die Tür kaputt.'},
+{msg:'Samstag Hütte. Gewinn feiern. Bitte ohne Räucherstäbchen!',warum:'Du hast ein Yogahaus in Portugal angezahlt. Den Rest wolltest du mit dem Gewinn bezahlen.',wer:'Du bist sanft und ruhig, bis dir jemand widerspricht.',spiel:'Atme immer tief ein, bevor du jemanden beschuldigst.',an:'Du hast die Hütte mit Räucherstäbchen gereinigt. Der Rauchmelder fand das nicht gut.',essen:'Norbert machte dein Singen nach. Leider klang es genau richtig.',frueh:'Du hast gesagt, Norberts Aura sei heute sehr ruhig.'},
+{msg:'Samstag Hütte. Gewinn feiern. Die Trommeln bleiben daheim!',warum:'Du hast am Donnerstag ein vergoldetes Schlagzeug bestellt. Man kann es nicht zurückgeben.',wer:'Du bist locker, kommst immer zu spät und kannst nicht still sitzen.',spiel:'Trommle mit den Fingern, sobald du nervös wirst.',an:'Du hast auf allen Töpfen getrommelt, bis Norbert die Kochlöffel versteckt hat.',essen:'Norbert sagte, ein Presslufthammer habe mehr Gefühl als du.',frueh:'Du hast eine Schweigeminute vorgeschlagen und nach zehn Sekunden mit dem Fuß gewippt.'},
+{msg:'Samstag Hütte. Gewinn feiern. Nein, sie ist nicht zu verkaufen!',warum:'Du sitzt auf einer teuren Villa, die niemand haben will. Die Bank ruft jeden Tag an.',wer:'Du bist elegant und schnell, und du redest alles schön.',spiel:'Mach aus jedem Nachteil einen Vorteil: „Der Tatort hat viel Charakter.“',an:'Du hast die Hütte vermessen und im Kopf schon verkauft.',essen:'Norbert sagte, du würdest sogar deine Oma verkaufen. Du hast gefragt, in welcher Lage.',frueh:'Du hast gesagt: „Jetzt ist die Hütte ja doch zu haben.“ Keiner hat gelacht.'},
+{msg:'Samstag Hütte. Gewinn feiern. Du musst dort nichts kontrollieren!',warum:'Du hast am Donnerstag gekündigt. In deinem Brief steht: „Ihr könnt mich alle!“ Es gibt kein Zurück.',wer:'Du bist genau und höflich, und du vergisst keinen Fehler. Vor allem keinen fremden.',spiel:'Verlange für jede Behauptung einen Beleg.',an:'Du hast die Feuerlöscher gezählt. Es fehlt einer.',essen:'Norbert rechnete dir vor, dass du beim Trinkgeld immer schummelst. Vor allen.',frueh:'Du hast die Uhrzeit aufgeschrieben und von allen unterschreiben lassen.'},
+{msg:'Samstag Hütte. Gewinn feiern. Bring Chips mit!',warum:'Du hast am Donnerstag deinen Kiosk verkauft, viel zu billig. Dafür hast du eine Weltreise gebucht.',wer:'Du weißt alles über jeden, und du erzählst es gern weiter.',spiel:'Fang Sätze oft so an: „Ich will ja nichts sagen, aber …“',an:'Du hast Chips verteilt und heimlich notiert, wer wie viele genommen hat.',essen:'Norbert sagte, deine Semmeln seien älter als er. Alle haben genickt.',frueh:'Du hast gesagt: „Ich will ja nichts sagen, aber der war gestern schon blass.“'}];
+// Was die Nachbarn voneinander halten: 'a-b':[[a über b],[b über a]]
+const PAAR={
+'0-1':[['Empfindlich','Wenn du bohrst, klopft sie mit dem Besen. Du dachtest jahrelang, das sei Applaus.'],['Rücksichtslos','Er bohrt immer dann, wenn du meditierst. Beim Klopfen sind dir schon drei Besen zerbrochen.']],
+'0-2':[['Undankbar','Du hast ihm gratis eine Wand gedämmt. Jetzt hört ihn auch das Nachbarhaus.'],['Gefährlich','Er hat dir eine Wand gedämmt. Seitdem fehlt dir ein Fenster.']],
+'0-3':[['Überheblich','Sie nennt deine Arbeit „kreativ“. Das war kein Lob.'],['Teuer','Jedes Mal, wenn er bohrt, ist das Haus weniger wert.']],
+'0-4':[['Kleinlich','Er schreibt deine Bohrzeiten auf, auf die Sekunde genau.'],['Uneinsichtig','Du hast ihm die Ruhezeiten ausgedruckt. Er hat damit ein Loch gestopft.']],
+'0-5':[['Geschäftstüchtig','Sie verkauft dir Schrauben einzeln, zum Preis einer ganzen Packung.'],['Treu','Er kauft jeden Tag bei dir ein. Bezahlt hat er zuletzt im März.']],
+'1-2':[['Laut','Er trommelt nachts direkt über deinem Bett. Dein Herz schlägt schon im selben Takt.'],['Merkwürdig','Sie singt jeden Morgen um sechs. Da kommst du gerade erst heim.']],
+'1-3':[['Gierig','Sie wollte deine Wohnung als „Wellness-Studio mit Bewohnerin“ anbieten.'],['Weltfremd','Du hast ihr einen Käufer gebracht. Sie hat mit ihm geatmet, bis er weinend ging.']],
+'1-4':[['Verkrampft','Du wolltest ihm eine Übung zum Entspannen zeigen. Er verlangte eine Rechnung.'],['Verdächtig','Sie nimmt für ihre Kurse nur Bargeld. Das hast du dir gemerkt.']],
+'1-5':[['Neugierig','Sie weiß immer, was in deinen Paketen ist.'],['Unehrlich','Sie predigt gesundes Essen. Bei dir kauft sie nachts Leberkäse.']],
+'2-3':[['Hinterlistig','Sie bringt Käufer nur ins Haus, wenn du schläfst. Also mittags.'],['Geschäftsschädigend','Bei jeder Besichtigung fängt er an zu trommeln.']],
+'2-4':[['Seltsam','Er hat deine Trommelschläge gezählt und dir die Zahl geschickt.'],['Unbelehrbar','Er trommelt nach 22 Uhr. Im Schnitt 4.812 Schläge.']],
+'2-5':[['Gutmütig','Sie lässt dich immer anschreiben. Langsam wird ihr Heft voll.'],['Charmant','Er zahlt nie, aber er lächelt so nett.']],
+'3-4':[['Lästig','Er fragt sogar im Aufzug, ob du alles versteuerst.'],['Auffällig','Ihr Auto ist sehr teuer. Ihre Steuererklärung ist sehr bescheiden.']],
+'3-5':[['Geschwätzig','Du hast ihr etwas im Vertrauen erzählt. Am Abend wusste es die ganze Straße.'],['Eingebildet','Sie nannte deinen Kiosk „Erdgeschoss mit Potenzial“.']],
+'4-5':[['Unordentlich','Ihre Kassa stimmt nie. Du hast ungefragt nachgerechnet.'],['Misstrauisch','Er lässt sich für einen Kaugummi eine Rechnung geben.']]};
+const imp=(a,b)=>a<b?PAAR[a+'-'+b][0]:PAAR[b+'-'+a][1];
+// Räume: Kennung, Name, wo, woher, Spur (4. Fall), warum, Versteck der Uhr
+const ORTE=[
+['stu','Stube','in der Stube','aus der Stube','klebrigen Fonduekäse','Dort ist beim Stromausfall der Käsetopf umgekippt.','hinter dem Ofen'],
+['kue','Küche','in der Küche','aus der Küche','weißes Mehl','Dort ist im Dunkeln ein Mehlsack geplatzt.','im großen Nudeltopf'],
+['kel','Keller','im Keller','aus dem Keller','Rotwein','Dort tropft ein Weinfass.','hinter dem Weinfass'],
+['sch','Schuppen','im Schuppen','aus dem Schuppen','Sägespäne','Dort liegt der ganze Boden voll davon.','unter dem Holzstapel'],
+['bad','Bad','im Bad','aus dem Bad','rosa Badesalz','Dort ist im Dunkeln ein Glas davon zerbrochen.','im Wäschekorb'],
+['dac','Dachboden','auf dem Dachboden','vom Dachboden','weiße Federn','Dort ist eine uralte Bettdecke geplatzt.','in einem alten Skischuh']];
+// Harmlose Tätigkeiten, zwei je Raum. "Du hast ..." und "ich habe ..."
+const AKT=[['nach Kerzen gesucht','Holz im Ofen nachgelegt'],['ein Glas Wasser getrunken','nach einer Taschenlampe gesucht'],['nach dem Sicherungskasten gesucht','probiert, ob dort noch ein Licht geht'],['Brennholz geholt','nach einer Schneeschaufel gesucht'],['Käse von den Händen gewaschen','nach einem Handtuch gesucht'],['nach einer zweiten Decke gesucht','aus dem Fenster in den Sturm geschaut']];
+// Heimlichkeiten, zwei je Raum: [Du hast ..., Fund für alle, was ein Zeuge im Dunkeln bemerkt hat, 1 = verboten, warum du lügst]
+const TAT=[
+['Norberts Sparschwein geschüttelt und 40 Euro herausgeholt','In der Stube ist Norberts Sparschwein leer. Darin liegt nur noch ein Knopf.','Du hast Münzen klimpern gehört.',1,'Das ist Diebstahl.'],
+['dem ausgestopften Hirsch dein Herz ausgeschüttet und ihm einen Schal umgebunden','In der Stube trägt der ausgestopfte Hirsch plötzlich einen Schal.','Du hast gehört, wie jemand leise mit dem Hirsch redet.',0,'Das ist dir furchtbar peinlich.'],
+['Norberts Schokolade gefunden und alle acht Tafeln gegessen','In der Küche liegen acht leere Schokoladenpapiere, ordentlich gefaltet.','Es hat lange geraschelt und geschmatzt.',0,'Beim Abendessen hast du noch gesagt, du seist satt.'],
+['Zucker in den Salzstreuer gefüllt, um Norbert zu ärgern','In der Küche ist Zucker im Salzstreuer. Die Frühstückseier waren grauenhaft.','Du hast etwas rieseln und jemanden kichern gehört.',0,'Alle sind noch wütend wegen der Eier.'],
+['Norberts teuersten Wein in deine Thermosflasche umgefüllt','Im Keller ist Norberts teuerste Weinflasche leer. Daneben liegt ein Trichter.','Es hat lange gegluckert.',1,'Das ist Diebstahl. Die Flasche kostete 900 Euro.'],
+['ganz allein Walzer getanzt','Im Keller sind Tanzschritte in den verschütteten Rotwein getreten. Es war eindeutig ein Walzer.','Jemand hat gesummt und im Dreivierteltakt gestampft.',0,'Das ist dir furchtbar peinlich.'],
+['Norberts Schlitten angesägt','Im Schuppen ist Norberts Schlitten angesägt.','Du hast eine Säge gehört.',1,'Das war gefährlich und verboten.'],
+['drei Zigaretten geraucht, obwohl du angeblich aufgehört hast','Im Schuppen liegen drei Zigarettenstummel, direkt neben dem trockenen Holz.','Es hat nach Zigaretten gerochen.',0,'Du prahlst seit drei Jahren damit, dass du nicht mehr rauchst.'],
+['mit Norberts Zahnbürste das Klo geputzt','Im Bad riecht Norberts Zahnbürste nach Klo. Er hat sie zum Glück nicht mehr benutzt.','Jemand hat geschrubbt und dabei leise gelacht.',0,'Das war gemein, und Norbert ist jetzt tot.'],
+['Norberts Toupet aufgesetzt und dabei zerrissen','Im Bad liegt ein zerrissenes Toupet. Niemand wusste, dass Norbert eines trug.','Erst war es still. Dann ist etwas laut gerissen.',0,'Das ist dir furchtbar peinlich.'],
+['vor Wut in ein Kissen geschrien und hineingebissen','Auf dem Dachboden liegt ein Kissen mit einem Gebissabdruck.','Jemand hat in ein Kissen geschrien.',0,'Das sieht heute sehr nach Mordlust aus.'],
+['Norberts alte Lederhose anprobiert, bis sie hinten geplatzt ist','Auf dem Dachboden liegt Norberts alte Lederhose. Sie ist hinten geplatzt.','Jemand hat gestöhnt. Dann ist eine Naht geplatzt.',0,'Das ist dir furchtbar peinlich.']];
+// Norberts Kassabuch: [Eintrag, Wahrheit, w = zugeben / l = abstreiten, Tipp-Satz, Auflösung]
+const BUCH=[
+['„{0} wollte wissen, wie schwer meine Kuhglocke ist.“','Du wolltest nur einen stabileren Haken montieren.','w','Ich wollte nur einen besseren Haken anbringen. Hätte er mich gelassen!','Er wollte nur einen besseren Haken anbringen.'],
+['„{1} hat mir Tee gebracht. Er war grün und hat gedampft, obwohl er kalt war.“','Das war dein Beruhigungstee. Du hast dich in der Dose geirrt.','w','Das war nur Kräutertee. Er reinigt den Körper von innen.','Es war wirklich nur sehr alter Kräutertee.'],
+['„{2} hat gedroht, dass er bald auf meinem Kopf trommelt.“','Das hast du wirklich gesagt.','l','Er hat sich verhört. Ich sagte: auf meinem Topf.','Er hat es gesagt, aber nur im Zorn.'],
+['„{3} hat meine Wohnung verkauft. Ich wohne aber noch darin.“','Das stimmt. Du hast schon 5.000 Euro Anzahlung genommen.','l','Das war nur eine unverbindliche Marktanalyse.','Sie hat wirklich eine Anzahlung für Norberts Wohnung genommen.'],
+['„{4} durchsucht seit Jahren meinen Müll. Er führt eine Liste.“','Das stimmt. Die Liste hat 212 Seiten.','l','Das war eine einzige kleine Stichprobe.','Die Liste gibt es wirklich. Sie hat 212 Seiten.'],
+['„{5} hat den Lottoschein fotografiert, bevor ich ihn eingesteckt habe.“','Du wolltest das Foto nur in deinem Kiosk aufhängen.','w','Das Foto wollte ich nur im Kiosk aufhängen, als Werbung.','Sie wollte das Foto nur als Werbung aufhängen.']];
+// Nachbarschaftsstreit: v = was du vorwirfst, d = derselbe Vorwurf aus Sicht des Beschuldigten. Alles stimmt
+const FEIND=[4,2,1,5,0,3];
+const FEHDE=[
+{v:'Er hat dich bei der Hausverwaltung angezeigt. Vierzehnmal.',d:'Du hast ihn bei der Hausverwaltung angezeigt. Vierzehnmal.'},
+{v:'Er hat sich deine teuren Klangschalen ausgeborgt und darin Nudeln gekocht.',d:'Du hast dir ihre teuren Klangschalen ausgeborgt und darin Nudeln gekocht.'},
+{v:'Sie hat heimlich deine Trommelstöcke verbrannt. Angeblich reinigt das die Luft.',d:'Du hast heimlich seine Trommelstöcke verbrannt, um die Luft zu reinigen.'},
+{v:'Sie hat ein Paket von dir geöffnet und allen erzählt, was darin war.',d:'Du hast ein Paket von ihr geöffnet und allen erzählt, was darin war.'},
+{v:'Er hat ein Loch in deine Badezimmerdecke gebohrt und es mit Kaugummi zugeklebt.',d:'Du hast ein Loch in seine Badezimmerdecke gebohrt und es mit Kaugummi zugeklebt.'},
+{v:'Sie hat dir beim Verkauf deines Kiosks geholfen und ein Drittel selbst eingesteckt.',d:'Du hast beim Verkauf ihres Kiosks ein Drittel selbst eingesteckt.'}];
+// Geheime Aufträge, einer je Person in Runde 1 und 3
+const AUF=['Frag dreimal in die Runde, ob noch jemand Fondue möchte.','Nenne Norbert einmal aus Versehen „Herbert“.','Schüttle jemandem die Hand und sag: „Mein Beileid zum Geld.“','Rechne laut vor, wie viel jeder bekommt, wenn es einer weniger ist.','Flüstere so laut, dass es alle hören: „Ich weiß, was du getan hast.“','Sag, dass du mit sechs Millionen ganz bescheiden bleiben würdest. Zähl dann auf, was du alles kaufst.','Schau jemandem zehn Sekunden lang auf die Füße und sag nichts.','Biete jemandem 10.000 Euro, wenn er sofort gesteht.','Verteidige jemanden, den gerade niemand beschuldigt.','Behaupte, dass Norbert dich von allen am liebsten hatte.','Sag mitten im Gespräch: „Genau das hat Norbert auch immer gesagt.“','Seufze laut und sag: „Geld verdirbt den Charakter. Meinen nicht.“'];
+/* KERN: gemeinsame Technik aller neuen Versionen. Braucht vorher: GAME, ROLES, W(i), PN, ALLE, RN, deal(c,seed).
+   Braucht nachher: V (Seiten), TABS, WAHL (Fragen der Abstimmung), hostText, LEER (eigene Felder je Spieler). */
+const BASIS='https://taskfather.github.io/albatros-krimi/',HOME=BASIS+GAME.id+'/',URL0=location.hostname.endsWith('github.io')?location.origin+location.pathname:HOME;
+const VO=RN*2+1,VS=VO+1,FE=VO+2; // Schritte: 0 Warteraum, 1 bis 2*RN Runden, dann Abstimmung, Stimmen, Auflösung
+const B='abcdefghijklmnopqrstuvwxyz234567';
+const enc=o=>{let v=0,b=0,r='';for(const c of new TextEncoder().encode(JSON.stringify(o))){v=v<<8|c;b+=8;while(b>4){r+=B[v>>b-5&31];b-=5}v&=255}if(b)r+=B[v<<5-b&31];return'spiel-'+r};
+const roh=s=>{try{const m=/spiel-([a-z2-7]+)/.exec(s);let v=0,b=0,a=[];for(const c of m[1]){v=v<<5|B.indexOf(c);b+=5;if(b>7){a.push(v>>b-8&255);b-=8}v&=255}const o=JSON.parse(new TextDecoder().decode(new Uint8Array(a)));return Array.isArray(o)&&o.length===5&&Array.isArray(o[0])?o:null}catch(e){return null}};
+const dec=s=>{const o=roh(s);return o&&o[0].length===PN&&o[0].every(x=>typeof x==='string')&&ALLE.includes(o[3])&&ALLE.includes(o[4])&&o[2]>0?o:null};
+const app=document.getElementById('app'),nav=document.getElementById('nav'),pic=document.getElementById('pic'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={},get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const HK='host-'+GAME.id,SK=GAME.id+'-',leer=()=>Array(PN).fill('');
+// H: Eingaben des Gastgebers. H.q = laufendes Spiel: n Namen im Link (fest), s Namen zum Anzeigen, c, seed, hi
+let H=Object.assign({n:leer(),c:'0',hi:'',q:null,edit:0},get(HK)),bad='',code='',LK,N,D,me,hi,P,room='',spaet=0;
+const PRO={er:'sie',Er:'Sie',ihm:'ihr',ihn:'sie',sein:'ihr',seine:'ihre',seinen:'ihren'};
+const nm=i=>esc(N[i]),fn=i=>`<b>${nm(i)}</b>`,und=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' und '+l[l.length-1];
+const fill=(t,x)=>t.replace(/\{(er|Er|ihm|ihn|sein|seine|seinen)\}/g,(_,p)=>W(x)?PRO[p]:p).replace(/\{(\d)\}/g,(_,i)=>fn(+i)).replace(/\{x\}/g,x===undefined?'':fn(x));
+const box=(h,t,k='')=>`<div class="card ${k}"><h3>${h}</h3><p>${t}</p></div>`;
+const others=()=>ALLE.filter(i=>i!==me);
+const bd=(k,t)=>`<p class="bd ${k}">${t}</p>`,TRUE=bd('w','Sag die Wahrheit'),LIE=bd('l','Hier lügst du'),FREI=bd('f','Deine Wahl');
+const tip=(why,say)=>`${why?`<p>${why}</p>`:''}${say?`<p><b>Tipp:</b> „${say}“</p>`:''}`;
+const weiter=(t,x)=>`<button class="go" data-tab="${t}">${x}</button>`;
+/* Gemeinsame Bausteine der Seiten */
+const pl=i=>P.pl[i]?.g===P.g?P.pl[i]:undefined,isReady=i=>P.step===VO?!!pl(i)?.v?.length:pl(i)?.ready===P.step;
+const waitTxt=()=>{const m=ALLE.filter(i=>!isReady(i));return m.length?`${PN-m.length} von ${PN} sind fertig. Es fehlen noch: ${m.map(nm).join(', ')}.`:`Alle ${GAME.zahl} sind fertig.`};
+const done=t=>`${isReady(me)?'<p class="ok">Du bist fertig.</p>':`<button class="${me===hi?'wide':'go'}" data-ready="1">${t}</button>`}<p class="st" data-st="1" role="status">${waitTxt()}</p>`;
+const lead=t=>me===hi?`<button class="go" data-lead="1">${t}</button>${P.step?'<button class="q" data-back="1">Alle einen Schritt zurück</button>':''}`:`<p class="soft">${nm(hi)} schaltet für alle weiter. Dein Handy springt dann von selbst um.</p>`;
+const onTxt=()=>`<b>Schon verbunden:</b> ${ALLE.filter(i=>here[i]||i===me).map(nm).join(', ')}`;
+const lobby=()=>`${P.g?`<h2>Es geht von vorne los</h2><p>Das Spiel wurde neu gestartet und neu gemischt. Deine Rolle bleibt gleich. <b>Lies die Seite „Geheim“ noch einmal, dort steht jetzt etwas anderes.</b></p><button class="wide" data-tab="geheim">Mein Geheimnis lesen</button>`:`<h2>Gleich geht es los</h2><p>Lies zuerst alle Seiten von „Ich“ bis „Geheim“. Das dauert etwa fünf Minuten.</p>`}<p data-on="1" role="status">${onTxt()}</p>${done('Ich bin bereit')}${lead('Spiel für alle starten')}${chef()}`;
+const steps=r=>`<div class="steps" aria-hidden="true">${[...Array(RN).keys()].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</div>`;
+// Abstimmung: WAHL = [{h:'Frage', k:'Kurzwort für die Anzeige'}], je Frage genau eine Person
+const vote=()=>{const p=pl(me);return `<h2>Die Abstimmung</h2>${p?.v?.length?`<div class="card"><h3>Deine Stimme ist abgegeben</h3>${WAHL.map((q,k)=>`<p>${q.k}: ${fn(P.v[k])}</p>`).join('')}</div><button class="q" data-recast="1">Stimme ändern</button>`:`<p>Wähle leise und ohne zu reden. Schreib dann auf, warum.</p>${WAHL.map((q,k)=>`<h3 id="w${k}">${q.h}</h3><div role="group" aria-labelledby="w${k}">${others().map(i=>`<button class="sus ${P.v[k]===i?'on':''}" aria-pressed="${P.v[k]===i}" data-v="${k}${i}">${face(i)}<span><b>${nm(i)}</b>${ROLES[i].t}</span></button>`).join('')}</div>`).join('')}<label><span>Deine Begründung</span><textarea id="why" rows="4" maxlength="400" placeholder="Ich glaube das, weil …">${esc(P.why)}</textarea></label><p class="msg" id="msg" role="status"></p><button class="go" data-cast="1">Stimme abgeben</button>`}<p class="st" data-st="1" role="status">${waitTxt()}</p>${lead('Stimmen für alle zeigen')}${extra()}${chef()}`};
+const votes=()=>`<h2>So habt ihr abgestimmt</h2><p>Jeder liest jetzt reihum seine Begründung laut vor.</p>${ALLE.map(i=>{const p=pl(i);return `<div class="card man">${face(i)}<div><h3>${nm(i)}</h3>${p?.v?.length?WAHL.map((q,k)=>`<p>${q.k}: ${fn(p.v[k])}</p>`).join('')+`<p>„${esc(p.why)}“</p>`:'<p>Hat noch nicht abgestimmt.</p>'}</div></div>`}).join('')}${lead('Auflösung für alle zeigen')}${chef()}`;
+/* Gastgeber */
+const nameIn=(id,v,i)=>`<label><span><b>${ROLES[i].t}</b> (${W(i)?'Frau':'Mann'}), ${ROLES[i].job}</span><input id="${id}${i}" maxlength="12" placeholder="Name" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="${i<PN-1?'next':'done'}" value="${esc(v)}"></label>`;
+const roleOpt=()=>`<option value="">Bitte wählen</option>${ALLE.map(i=>`<option value="${i}" ${H.hi===String(i)?'selected':''}>${esc(H.n[i].trim()||'?')}, ${ROLES[i].t}</option>`).join('')}`;
+// Prüft die Namen. Ergebnis: [Meldung, betroffenes Feld] oder null
+const check=a=>{const t=a.map(x=>x.trim().toLowerCase()),i=t.indexOf('');if(i>=0)return[`Es fehlt noch ein Name: ${ROLES[i].t}.`,i];const j=t.findIndex((x,k)=>t.indexOf(x)<k);if(j>=0)return[`„${a[j].trim()}“ gibt es zweimal. Schreib zum Beispiel „Anna K.“`,j];const o=t.indexOf(GAME.opfer.toLowerCase());return o>=0?[`So heißt schon das Opfer. Schreib zum Beispiel „${GAME.opfer} K.“`,o]:null};
+const linkCode=(Q,i)=>enc([Q.n,Q.c,Q.seed,i,+Q.hi]),link=(Q,i)=>URL0+'#'+linkCode(Q,i);
+const msg=(Q,i)=>`Hallo ${Q.s[i]}! Du bist beim Krimi „${GAME.titel}“ dabei. Das ist dein geheimer Link, bitte niemandem zeigen: ${link(Q,i)}`;
+const cur=()=>code?{n:LK[0],c:LK[1],seed:LK[2],hi:String(hi),s:N}:H.q;
+const cards=(Q,mit)=>ALLE.filter(i=>mit||i!==+Q.hi).map(i=>`<div class="card man">${face(i)}<div><h3>${esc(Q.s[i])}, ${ROLES[i].t}</h3>${i===+Q.hi?`<button class="mine" data-open="${i}">Mein Spiel öffnen</button>`:`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg(Q,i))}">Mit WhatsApp senden</a><button data-copy="${i}">Nachricht kopieren</button><button data-qr="${i}">QR-Code zeigen</button>`}</div></div>`).join('')+'<p class="msg" id="cm" role="status"></p>';
+// QR-Code: Der weiße Rand gehört dazu, sonst erkennen ihn manche Kameras nicht
+const paint=(Q,i,px)=>{const q=qrcode(0,'L');q.addData(link(Q,i));q.make();const n=q.getModuleCount(),z=Math.max(4,Math.floor(px/(n+8))),w=z*(n+8),c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w);x.fillStyle='#000';for(let r=0;r<n;r++)for(let s=0;s<n;s++)if(q.isDark(r,s))x.fillRect((s+4)*z,(r+4)*z,z,z);c.setAttribute('role','img');c.setAttribute('aria-label','QR-Code mit dem Link für '+Q.s[i]);return c};
+const qrZu=()=>{const d=$('qr');if(d.open)d.close()};
+const qrAuf=i=>{const Q=cur(),d=$('qr'),o=ALLE.filter(x=>x!==+Q.hi),k=o.indexOf(i);d.innerHTML=`<h2>${esc(Q.s[i])}</h2><div id="qc"></div><p>Nur ${esc(Q.s[i])} darf das scannen: Kamera öffnen, auf den Code halten und den Link antippen.</p><p class="soft">Code ${k+1} von ${o.length}</p>${k<o.length-1?`<button class="go" data-qr="${o[k+1]}">Weiter: ${esc(Q.s[o[k+1]])}</button>`:''}<button class="wide" data-qrbild="${i}">Als Bild senden</button><button class="wide" data-qrzu="1">Schließen</button><p class="msg" id="qm" role="status"></p>`;if(window.qrcode)$('qc').append(paint(Q,i,1000));else $('qm').textContent='Der QR-Code konnte nicht geladen werden. Lade die Seite bitte neu.';if(!d.open)d.showModal();d.scrollTop=0};
+const qrBild=async i=>{const Q=cur(),b=await new Promise(q=>paint(Q,i,1000).toBlob(q,'image/png')),f=new File([b],GAME.datei+'-'+(i+1)+'.png',{type:'image/png'});
+ if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('qm').textContent='Das Bild ist gespeichert.'};
+const chef=()=>me!==hi?'':`<details id="hp" ${P.ho?'open':''}><summary>Für den Gastgeber</summary><h3>Neu starten</h3><p>Zum Beispiel nach einem Probelauf. Alle Handys springen an den Anfang, und alles wird neu gemischt. Die Links bleiben gleich.</p><button class="go" data-fresh="1">Von vorne beginnen</button>
+<h3>Namen ändern</h3><p>Das geht jederzeit. Die Links bleiben gleich.</p>${ALLE.map(i=>nameIn('r',(P.dn||N)[i],i)).join('')}<button class="wide" data-names="1">Namen für alle ändern</button><p class="msg" id="rm" role="status"></p>
+<h3>Links noch einmal senden</h3>${cards(cur())}<button class="wide" data-home="1">Zur Startseite</button></details>`;
+const host=()=>`<h1>${GAME.titel}</h1><p>${hostText}</p>${bad?`<div class="card"><b>${bad}</b></div>`:''}${H.q&&!H.edit?`<h2>Eure ${GAME.zahl} Links</h2><p>Schick jedem seinen eigenen Link oder lass ihn den QR-Code von deinem Handy scannen. Deinen öffnest du hier. Dort startest du auch neu oder änderst Namen, ganz ohne neue Links.</p>${cards(H.q,1)}<button class="wide" data-edit="1">Namen neu eingeben, mit neuen Links</button>`:
+`<h3>Wer spielt wen?</h3><p>Du bist der Gastgeber. Trag alle ${GAME.zahl} Namen ein, auch deinen eigenen.</p>${ALLE.map(i=>nameIn('n',H.n[i],i)).join('')}<button class="q" data-clear="1">Alle Namen löschen</button><label><span>Und wer davon bist du?</span><select id="hi">${roleOpt()}</select></label>${H.q?'<p class="soft">Danach gelten nur noch die neuen Links. Schick sie wieder allen.</p>':''}<button class="go" data-make="1">Links erstellen</button><p class="msg" id="msg" role="status"></p>${H.q?'<button class="q" data-cancel="1">Abbrechen und zurück zu den Links</button>':''}`}
+<details ${bad?'open':''}><summary>Ich habe einen Link bekommen, sehe aber diese Seite</summary><label><span>Füge die ganze Nachricht hier ein.</span><input id="paste" autocomplete="off"></label><button data-paste="1">Mein Spiel öffnen</button><p class="msg" id="pm" role="status"></p></details><p><a class="zur" href="../">Andere Krimis für andere Spielerzahlen</a></p>`;
+/* Zustand */
+const keep=()=>put(SK+code,P);
+const draw=y=>{spaet=0;pic.classList.toggle('small',!!code);nav.hidden=!code;if(code){app.innerHTML=`<p id="net" class="net" role="status"></p>`+V[P.t]();netTxt();nav.innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${P.t===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('');keep()}else{app.innerHTML=host();put(HK,H)}scrollTo(0,y||0)};
+// Der Link legt Raum, Rolle und ersten Fall fest. Fallnummer g und Namen n kommen später vom Gastgeber
+const setup=()=>{N=P.n;D=deal(P.c,(LK[2]+P.g*1000003)%2147483647);if(me===hi&&H.q?.seed===LK[2]){H.q.s=N;H.n=[...N];put(HK,H)}};
+const frisch=()=>({v:[],why:'',note:'',ho:0,...LEER()});
+const open=s=>{const o=dec(s);if(!o)return false;LK=o;code=/spiel-[a-z2-7]+/.exec(s)[0];[,,,me,hi]=o;bad='';P=Object.assign({t:'ich',step:0,ver:0,g:0,c:o[1],n:o[0],pl:{},...frisch()},get(SK+code));setup();if(location.hash!=='#'+code)history.pushState(null,'','#'+code);draw();connect(JSON.stringify(o.slice(0,3)));return true};
+const heim=()=>{hangup();qrZu();code='';if(location.hash)history.pushState(null,'',location.pathname+location.search);draw()};
+/* Sechs Richtige: Seiten und Regeln */
+const hostText='Sechs Millionen im Lotto. Eine Hütte im Schnee. Ein Toter. Ein Krimi für drei Männer und drei Frauen, jeder mit eigenem Handy. Rechnet mit etwa einer Stunde.';
+const TABS=[['ich','Ich'],['leute','Leute'],['fall','Fall'],['karte','Hütte'],['geheim','Geheim'],['runde','Runde']];
+const WAHL=[{h:'Wer hat Norbert getötet?',k:'Mord'},{h:'Wer hat den Lottoschein gestohlen?',k:'Diebstahl'}];
+const LEER=()=>({tab:ALLE.map(()=>['','','']),to:1});
+const ZEIT=['22 Uhr','22:30 Uhr','23 Uhr'],WO=r=>r===KAM?'in Norberts Kammer':ORTE[r][2];
+// Gesichter sind Lottokugeln
+const COL=['#c8321f','#0d6e9e','#1f7a45','#a3298a','#8a5a00','#4b3fb0'];
+const face=i=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="${COL[i]}"/><circle cx="22" cy="22" r="13" fill="#fff"/><text x="22" y="28.500" text-anchor="middle" font-size="19" font-weight="800" font-family="Bricolage Grotesque,system-ui,sans-serif" fill="#16203a">${i+1}</text><path d="M7 17A16 16 0 0 1 17 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>`;
+const M_=i=>i===D.m,F_=i=>i===D.f;
+/* Plan der Hütte: [x,y,breite,höhe,Zeilen,Beschreibung] */
+const RM={dac:[78,62,136,68,['Dachboden'],'Altes Zeug und eine uralte Bettdecke.'],kam:[8,130,108,86,['Norberts','Kammer'],'Hier lag Norbert. Der Boden war frisch gekehrt.'],bad:[146,130,56,86,['Bad'],'Klein, kalt und nur ein Spiegel.'],lag:[202,130,82,86,['Schlaf-','raum'],'Hier schlaft ihr alle sechs nebeneinander. Die Tür quietscht furchtbar laut.'],stu:[8,216,108,88,['Stube'],'Hier sitzt ihr gerade. An der Wand hängt ein ausgestopfter Hirsch.'],kue:[146,216,138,88,['Küche'],'Hier ist es eng und voll.'],sch:[284,226,70,78,['Schuppen'],'Er gehört zur Hütte. Man geht durch eine Tür in der Küche.'],kel:[8,304,276,72,['Keller'],'Wein, Kartoffeln und ein tropfendes Fass.']};
+const I='fill="none" stroke="#16203a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const ICON={dac:`<path d="M-26 8V-4h22V8zM-26 0h22" ${I}/><path d="M8 8q2-14 16-14-2 14-16 14l-4 5" fill="#fff" stroke="#16203a" stroke-width="2"/>`,kam:`<path d="M-30 14V-6M-30 6h60v8M-22 6V-3h16v9" ${I}/><path d="M14-22q8 0 8 9l3 5H3l3-5q0-9 8-9z" fill="#ffc93c" stroke="#16203a" stroke-width="2"/><circle cx="14" cy="-5" r="2.500" fill="#16203a"/>`,bad:`<path d="M-16 0h32q0 14-10 14H-6Q-16 14-16 0zM-10 0v-14q0-4 5-4t5 4" ${I}/>`,lag:`<path d="M-30 12V-2M-30 6h60v6M-10 6v-7M10 6v-7" ${I}/>`,stu:`<path d="M-8-14V0M8-14V0M-8-8l-9-4M-8-3l-11 0M8-8l9-4M8-3l11 0" ${I}/><path d="M-8 0h16l-4 16h-8z" fill="#b98448" stroke="#16203a" stroke-width="2"/>`,kue:`<path d="M-14-2h28v14h-28zM-20 2h6M14 2h6M-8-8h16" ${I}/><path d="M34 12q-6-16 2-20h10q8 4 2 20z" fill="#fff" stroke="#16203a" stroke-width="2"/>`,sch:`<g fill="#d9a066" stroke="#16203a" stroke-width="2"><circle cx="-9" cy="8" r="7"/><circle cx="7" cy="8" r="7"/><circle cx="-1" cy="-5" r="7"/></g>`,kel:`<path d="M-14 12q-6-13 0-26h28q6 13 0 26zM-17-6h34M-17 4h34" fill="#d9a066" stroke="#16203a" stroke-width="2"/><path d="M22 6q4 6 0 8t-3-3 3-5z" fill="#a3293f"/>`};
+const messen=document.createElement('canvas').getContext('2d');
+const RK=k=>RAUM.indexOf(k);
+// marks: [[Raum, Zeile1, Zeile2]]
+const karte=marks=>`<svg class="map" viewBox="0 0 360 392" role="group" aria-label="Plan der Hütte. Oben der Dachboden, darunter Norberts Kammer, Bad und Schlafraum, dann Stube, Küche und Schuppen, ganz unten der Keller."><path d="M0 0h360v304H0z" fill="#dbe8f5"/><path d="M0 304h360v88H0z" fill="#a98d72"/><path d="M0 298q20-12 40-6t44 2h200q40-8 76 0v14H0z" fill="#fff"/><g fill="#fff"><circle cx="30" cy="40" r="3"/><circle cx="62" cy="86" r="3"/><circle cx="318" cy="60" r="3"/><circle cx="296" cy="112" r="3"/><circle cx="340" cy="150" r="3"/><circle cx="312" cy="190" r="3"/><circle cx="246" cy="30" r="3"/><circle cx="24" cy="100" r="3"/></g>
+<path d="M146 14L298 134H-6z" fill="#16203a"/><path d="M146 30L272 130H20z" fill="#f4ead9"/><path d="M146 6L306 132l-10 6L146 22-4 138l-10-6z" fill="#fff"/><path d="M278 214h84v14h-84z" fill="#fff"/><path d="M318 74l-8-46M298 32l30-9M304 44l24-7" fill="none" stroke="#16203a" stroke-width="3"/><path d="M330 12l18 18m0-18l-18 18" stroke="#c8321f" stroke-width="4"/>
+${Object.entries(RM).map(([k,r])=>{const [x,y,w,h]=r,cx=k==='kel'?215:x+w/2,mk=(marks||[]).filter(m=>m[0]===k),on=!marks&&room===k;return `<g data-room="${k}" role="button" tabindex="0" aria-label="${r[4].join('').replace('-','').replace('NorbertsKammer','Norberts Kammer')}"><path d="M${x} ${y}h${w}v${h}h-${w}z" fill="${on?'#ffc93c':k==='kam'?'#ffd9cf':k==='kel'?'#e4d6c6':k==='dac'?'#f4ead9':'#fdf8ef'}" stroke="#16203a" stroke-width="${k==='dac'?0:2.500}"/>${r[4].map((t,j)=>`<text ${k==='sch'?'class="s"':''} x="${cx}" y="${y+17+j*15}">${t}</text>`).join('')}${mk.length?mk.map((m,j)=>`<g transform="translate(${cx+(j-(mk.length-1)/2)*50} ${y+h-19})"><path d="M-24-15h48v30h-48z" fill="#c8321f"/><text class="k" y="-2">Du, um</text><text class="k" y="11">${m[1]}</text></g>`).join(''):`<g transform="translate(${cx} ${y+h-(k==='dac'?18:22)})">${ICON[k]||''}</g>`}</g>`}).join('')}
+<g pointer-events="none"><path d="M116 130h30v246h-30z" fill="#c9b79f" stroke="#16203a" stroke-width="2.500"/>${[206,372].map(y=>`<path d="M119 ${y}h6v-9h6v-9h6v-9h6" ${I}/>`).join('')}<text class="s" transform="translate(135 246) rotate(-90)">Treppe</text></g></svg>`;
+/* Spuren für alle, eine je Runde */
+const SPUR=[()=>ORTE[D.X],()=>ORTE[D.Z],()=>ORTE[D.Y]];
+const SATZ=[()=>`Der Mörder war um 22 Uhr ${WO(D.X)}`,()=>`Der Dieb war um 22:30 Uhr ${WO(D.Z)}`,()=>`Der Mörder war um 23 Uhr ${WO(D.Y)}`];
+const RT=['Die Spur vor dem Bett','Die Spur vor der Dose','Die Uhr des Toten'];
+const clue=r=>{const o=SPUR[r]();return[
+()=>`Jetzt geht ihr vorsichtig in Norberts Kammer. Er hat sie gestern um 21 Uhr frisch gekehrt. Vor seinem Bett findet ihr trotzdem <b>${o[4]}</b>. ${o[5]} Der Mörder kam also direkt ${o[3]} zu Norbert.</p><p><b>${SATZ[0]()}.</b>`,
+()=>`Auch vor der leeren Dose liegt etwas: Ihr findet <b>${o[4]}</b>. ${o[5]} Der Dieb kam um 23 Uhr also direkt ${o[3]}.</p><p><b>${SATZ[1]()}.</b> Damit hat er für den Mord ein Alibi. Mörder und Dieb sind also wirklich zwei verschiedene Leute.`,
+()=>`Plötzlich piepst es ${o[2]}. Dort steckt Norberts Fitness-Uhr ${o[6]}, und ihr Akku ist fast leer. Der Mörder hat sie ihm abgenommen und versteckt, weil sie alles aufzeichnet. Auf der Anzeige steht: „Letzter Schritt: 23 Uhr“. Da hat er sie also hier versteckt.</p><p><b>${SATZ[2]()}.</b>`][r]()};
+const funde=r=>ALLE.filter(i=>D.s[i]===r).sort((a,b)=>D.tat[a]-D.tat[b]);
+const buch=r=>D.buch.slice(2*r,2*r+2);
+const pub=r=>box('Die Spur',clue(r),'spur')+`<div class="card"><h3>Zwei seltsame Funde</h3>${funde(r).map(i=>`<p>${TAT[D.tat[i]][1]}</p>`).join('')}<p><b>Wer war das?</b></p></div><div class="card"><h3>Aus Norberts Kassabuch</h3>${buch(r).map(i=>`<p>${fill(BUCH[i][0])}</p>`).join('')}</div>`;
+/* Was die Person sagt und tut */
+const hatte=(i,t)=>D.s[i]===t?TAT[D.tat[i]][0]:AKT[D.pos[t][i]][D.akt[t][i]];
+const satz=(i,t)=>{const a=sagt(D,i,t),l=luegt(D,i,t),was=l?AKT[a.r][(i+t)%2]:AKT[a.r][D.akt[t][i]];return `Um ${ZEIT[t]} war ich ${WO(a.r)} und habe ${was}. ${a.w.length?und(a.w.map(nm))+(a.w.length>1?' waren':' war')+' auch dort.':'Bemerkt habe ich niemanden.'}`};
+const WHY=['Gestern im Dunkeln hast du kaum jemanden erkannt. Jetzt hörst du alle reden, und da fällt es dir ein.','Gerade gehen die anderen quer durch die Stube. Da erkennst du Schritte aus der Nacht wieder.','Jemand hustet, jemand lacht. Solche Geräusche hast du gestern im Dunkeln gehört.'];
+// Hinweise der Runde: wo du warst, wen du bemerkt hast, Wahrheit oder Lüge, Tipp
+const priv=r=>{const L=luegt(D,me,r),w=mit(D,r,me),heim=D.s[me]===r,kam=D.pos[r][me]===KAM,u=unb(D,me),da=[D.X,D.Z,D.Y][r]===D.pos[r][me],mein=(M_(me)&&r!==1)||(F_(me)&&r===1);
+ let wen;if(kam)wen=M_(me)?'Du warst mit Norbert allein.':`Norbert lag still im Bett. Du dachtest, er schläft.</p><p>Auf dem Weg dorthin ist im Dunkeln ${W(D.m)?'eine Frau':'ein Mann'} an dir vorbeigeschlichen, direkt aus Norberts Kammer.`;
+ else if(w.length)wen=WHY[r]+'</p>'+w.map(x=>`<p>${fn(x)} war auch ${WO(D.pos[r][me])}.${D.s[x]===r?' '+TAT[D.tat[x]][2]+` Das war ${fn(x)}!`:''}</p>`).join('')+'<p>';else wen=`Du hast überlegt: Um ${ZEIT[r]} war sonst niemand bei dir.`;
+ const wg=[];if(da||mein)wg.push(`Gleich findet ihr eine Spur: <b>${SATZ[r]()}</b>.${mein?' Die Spur ist von dir.':r===1?' Du warst auch dort. Damit hast du für den Mord ein Alibi, aber vielleicht hält man dich für den Dieb.':' Du warst auch dort, obwohl du nichts damit zu tun hast.'}`);
+ if(kam)wg.push(M_(me)?'Das darf niemand erfahren.':'Das darf niemand erfahren. Auch die Begegnung verrät dich, denn jeder wird fragen, was du dort wolltest.');
+ else if(heim)wg.push(`Du willst nicht, dass deine Heimlichkeit auffliegt.${w.length?` Verschweige darum auch, dass ${und(w.map(fn))} dort ${w.length>1?'waren':'war'}.`:''}`);
+ else if(L)wg.push('Kein ehrlicher Zeuge hat dich gesehen. Also leugne es.');
+ else if(mein)wg.push(`${und(w.filter(x=>unb(D,x)&&D.s[x]!==r).map(fn))} hat dich dort gesehen. Lügen wäre zu gefährlich.`);
+ return `<div class="card"><h3>Um ${ZEIT[r]}</h3><p>Du warst ${WO(D.pos[r][me])}. ${tat(r)}</p></div><div class="card"><h3>Wen du bemerkt hast</h3><p>${wen}</p></div><div class="card me"><h3>Das sagst du gleich</h3>${L?LIE:TRUE}${wg.map(x=>`<p>${x}</p>`).join('')}<p><b>Tipp:</b> „${satz(me,r)}“</p></div>`};
+const tat=(t,i=me)=>{if(D.pos[t][i]===KAM)return M_(i)?'Du wolltest den Lottoschein, aber die Dose war noch zu. Norbert hat dich ausgelacht. Da hast du mit der Kuhglocke zugeschlagen. Dann hast du ihn bis zur Nase zugedeckt.':'Die Dose war offen. Du hast den Lottoschein genommen und in deine Socke gesteckt.';return `Du hast ${hatte(i,t)}.${M_(i)&&t===2?' Dann hast du dort Norberts Fitness-Uhr versteckt, denn sie zeichnet alles auf. Im Dunkeln hat das niemand bemerkt.':''}`};
+/* Streit */
+const duell=r=>{const [x,y]=D.duell[r];return `<div class="card zoff"><h3>Das Duell: ${nm(x)} gegen ${nm(y)}</h3><p>Stellt euch gegenüber. ${fn(x)} sagt, wo ${W(x)?'sie':'er'} um ${ZEIT[r]} war. ${fn(y)} sagt, ob das stimmen kann. Dann streitet ihr eine Minute. Alle anderen rufen dazwischen: Wem glaubt ihr?</p></div>`};
+const paare=()=>`<div class="card zoff"><h3>Streit unter Nachbarn</h3><p>Drei Paare haben noch eine Rechnung offen. Jedes Paar streitet eine Minute vor allen:</p><p>${ALLE.filter(i=>i<FEIND[i]).map(i=>`${fn(i)} gegen ${fn(FEIND[i])}`).join('<br>')}</p></div>`;
+const fehde=()=>{const f=FEIND[me];return `<div class="card me"><h3>Nur für dich: Dein Streit mit ${nm(f)}</h3><p><b>Das wirfst du ${W(f)?'ihr':'ihm'} vor:</b> ${FEHDE[me].v}</p><p><b>Das wirft ${W(f)?'sie':'er'} dir vor:</b> ${FEHDE[f].d}</p>${LIE+tip('Leider stimmt es. Streite es ab und greif sofort zurück an.','Das ist frei erfunden! Und das sagst ausgerechnet du?')}</div>`};
+const mein=r=>{const b=BUCH[me];return(r===1?fehde():'')+(D.s[me]===r?`<div class="card me"><h3>Nur für dich: Ein Fund ist von dir</h3><p>Du hast ${TAT[D.tat[me]][0]}.</p>${LIE+tip(`${TAT[D.tat[me]][4]} Gib es erst zu, wenn dich jemand eindeutig ertappt.`,'Ich war das nicht. Frag doch den Hirsch.')}</div>`:'')+(buch(r).includes(me)?`<div class="card me"><h3>Nur für dich: Du stehst im Kassabuch</h3><p>${b[1]}</p>${(b[2]==='w'?TRUE:LIE)+tip('',b[3])}</div>`:'')};
+const FRAG=['Frage {x}, wer {ihn} um 22 Uhr gesehen hat.','Frage {x}, warum {er} beim Läuten der Glocke nicht nachgeschaut hat.','Sag {x} ins Gesicht, warum du {ihm} glaubst oder nicht glaubst.'];
+const todo=r=>`<div class="card"><h3>Das machst du jetzt</h3><ol><li>${r===0?'Stell dich kurz vor. Sag dann':r===1?`Streite zuerst mit ${fn(FEIND[me])}. Sag danach`:'Sag den anderen'}, wo du um ${ZEIT[r]} warst: „${satz(me,r)}“</li><li>${fill(FRAG[r],(me+r+1)%PN)}</li>${r===1?'':`<li>Geheimer Auftrag: ${AUF[D.auf[me+(r?6:0)]]}</li>`}</ol></div>`;
+/* Tabelle: Wer war wo? Hilft beim Merken, nur für dich */
+const spurNr=()=>[P.step>=2?D.X:-1,P.step>=4?D.Z:-1,P.step>=6?D.Y:-1];
+const tafel=()=>{const s=spurNr();return `<details id="td" ${P.to?'open':''}><summary>Meine Tabelle: Wer war wo?</summary><p class="soft">Nur du siehst das. Trag ein, was die anderen behaupten.${s[0]>=0?' Rot heißt: passt zur Spur des Mörders. Gelb heißt: passt zur Spur des Diebs.':''}</p>${others().map(i=>`<div class="wo"><h4>${nm(i)}</h4>${[0,1,2].map(t=>`<label><span>${ZEIT[t]}</span><select id="t${i}${t}" class="${farbe(P.tab[i][t],t,s)}"><option value=""></option>${ORTE.map((o,k)=>`<option value="${k}" ${P.tab[i][t]===String(k)?'selected':''}>${o[1]}</option>`).join('')}</select></label>`).join('')}</div>`).join('')}<label><span>Was ist dir aufgefallen?</span><textarea id="note" rows="4">${esc(P.note)}</textarea></label></details>`};
+const farbe=(v,t,s=spurNr())=>v!==''&&+v===s[t]?(t===1?'gelb':'rot'):'';
+const eigen=t=>{const m=/^t(\d)(\d)$/.exec(t.id);if(!m)return false;P.tab[m[1]][m[2]]=t.value;t.className=farbe(t.value,+m[2]);return true};
+const old=()=>{const n=Math.min(RN,Math.floor((P.step-1)/2));return n>0?`<details><summary>Frühere Runden nachlesen</summary>${[...Array(n).keys()].map(r=>`<h3>Runde ${r+1}: ${RT[r]}</h3>${pub(r)}${priv(r)}`).join('')}</details>`:''};
+const extra=()=>tafel()+old();
+/* Seiten */
+const V={
+ich:()=>{const q=ICH[me],r=ROLES[me];return `<div class="hero">${face(me)}<div><h2>Hallo ${nm(me)}!</h2><p>Du spielst: <b>${r.t}</b></p></div></div><p>Du wohnst im Haus Nummer 7. Mit fünf Nachbarn und Norbert, dem Hausmeister, spielst du seit acht Jahren Lotto. Am Mittwoch hattet ihr <b>sechs Richtige: sechs Millionen Euro!</b> Am Donnerstag schrieb dir Norbert:</p><div class="chat"><b>Norbert</b><p>${q.msg}</p></div>
+<h3>Warum du das Geld brauchst</h3><p>${q.warum}</p><h3>Das bist du</h3><p>${q.wer}</p><p><b>So spielst du dich:</b> ${q.spiel}</p>
+<h3>Was du erlebt hast</h3><dl><dt>Samstag, 17 Uhr</dt><dd>${q.an}</dd><dt>19 Uhr, Abendessen</dt><dd>${q.essen}</dd><dt>Sonntag, 7 Uhr</dt><dd>${q.frueh}</dd></dl><p class="soft">Das ist alles wahr. Was nachts geschah, steht unter „Geheim“.</p>${weiter('leute','Weiter: Die Nachbarn')}`},
+leute:()=>`<h2>Deine Nachbarn</h2><p>So kennst du sie aus dem Haus. In Grau steht, warum sie das Geld brauchen.</p>${others().map(i=>{const p=imp(me,i);return `<div class="card man">${face(i)}<div><h3>${nm(i)}, ${ROLES[i].t}</h3><p><b class="ein">${p[0]}.</b> ${p[1]}</p><p class="mot">${ROLES[i].pub}</p></div></div>`}).join('')}${weiter('fall','Weiter: Der Fall')}`,
+fall:()=>`<h2>Das wissen alle</h2><p>Es ist Sonntag, 12 Uhr. Ihr sitzt zu sechst in der Stube von Norberts Berghütte. Norbert Geizinger, 61, ist tot. Der Lottoschein ist weg. <b>Einer von euch hat ihn getötet. Ein anderer hat den Schein gestohlen.</b></p>
+<h3>Warum ihr keine Hilfe rufen könnt</h3><p>Der Sturm hat den einzigen Sendemast im Tal umgeworfen. Darum hat kein Handy Empfang. Die Straße ist zugeschneit. Erst um 18 Uhr holt euch die Schneeraupe ab.</p>
+<h3>Samstag</h3><dl><dt>19 Uhr</dt><dd>Beim Käsefondue sagt Norbert: „Ihr habt seit Monaten nichts eingezahlt. Der Gewinn gehört mir allein!“ Dann sperrt er alle eure Handys weg.</dd><dt>20 Uhr</dt><dd>Er legt den Schein in eine Dose mit Zeitschloss. Damit gewöhnt er sich sonst Schokolade ab. Sie geht erst um 22:45 Uhr auf.</dd><dt>21 Uhr</dt><dd>Norbert kehrt seine Kammer und geht ins Bett. Danach fällt im ganzen Haus der Strom aus. Es ist stockdunkel.</dd><dt>22:15 Uhr</dt><dd>Norbert brüllt durch die Tür: „Ruhe da draußen!“ Da lebt er noch.</dd><dt>22:30 Uhr</dt><dd>Eine Kuhglocke scheppert laut. Alle denken, Norbert feiert. Es war der Mord.</dd><dt>23:15 Uhr</dt><dd>Alle liegen im Schlafraum. Danach geht niemand mehr hinaus. Die Tür quietscht so laut, dass es jeder gehört hätte.</dd></dl>
+<h3>Sonntag</h3><dl><dt>7 Uhr</dt><dd>Norbert liegt tot im Bett, die Decke bis zur Nase. Neben ihm liegt die schwere Kuhglocke, die sonst über dem Bett hängt. Die Dose ist leer. Auf ihrer Anzeige steht: „Geöffnet um 23 Uhr“. Ihr schaut nur von der Tür aus hinein.</dd><dt>8 Uhr</dt><dd>In der Stube liegt plötzlich ein Zettel in Großbuchstaben: „ICH HABE NUR DEN SCHEIN. DER MORD WAR WER ANDERER!“</dd><dt>9 Uhr</dt><dd>Ihr sucht überall. Der Schein bleibt weg. Rund um die Hütte liegt frischer Schnee ohne eine einzige Spur. Es war also niemand von draußen.</dd></dl>
+<h3>Sicher ist</h3><p>Keiner konnte schlafen. Jeder ist im Dunkeln durch die Hütte geschlichen. Um 22 Uhr, 22:30 Uhr und 23 Uhr rief die Kuckucksuhr. Darum weiß jeder genau, wo er da war. Dazwischen ging jeder direkt in den nächsten Raum.</p>
+<h3>So spielt ihr</h3><div class="card"><p>Es gibt drei Runden, eine für jede Uhrzeit. ${me===hi?'Du schaltest':nm(hi)+' schaltet'} für alle weiter. Am Ende stimmt ihr ab.</p><p><b>Mörder und Dieb dürfen immer lügen.</b> Alle anderen lügen nur bei einer der drei Uhrzeiten, weil sie da etwas Peinliches oder Verbotenes gemacht haben. Bei den anderen zwei sagen sie ehrlich, wo sie waren und wen sie bemerkt haben.</p><p>Über alten Streit und Peinliches darf jeder schwindeln. Zeig dein Handy niemandem.</p></div>${weiter('karte','Weiter: Die Hütte')}`,
+karte:()=>{const k=RM[room]?room:'stu',o=ORTE.find(x=>x[0]===k);room=k;return `<h2>Die Hütte</h2><p>Tippe auf einen Raum.</p><div class="card" id="rd" aria-live="polite"><h3>${o?o[1]:k==='kam'?'Norberts Kammer':'Schlafraum'}</h3><p>${RM[k][5]}${o?` ${o[5]} An den Socken bleibt: <b>${o[4].replace('klebrigen','klebriger')}</b>.`:''}</p></div>${karte()}<p>Jeder läuft in Socken. Darum trägt jeder aus jedem Raum etwas mit in den nächsten.</p>${weiter('geheim','Weiter: Dein Geheimnis')}`},
+geheim:()=>{const u=unb(D,me),kopf=M_(me)?box(W(me)?'Du bist die Mörderin':'Du bist der Mörder','Du hast Norbert getötet. Den Lottoschein hast du nicht. <b>Dein Ziel:</b> Niemand soll dich verdächtigen. Lenk den Verdacht auf andere.')
+:F_(me)?box(W(me)?'Du bist die Diebin':'Du bist der Dieb','Du hast den Lottoschein gestohlen. Getötet hast du niemanden, und du weißt nicht, wer es war. <b>Dein Ziel:</b> Niemand soll merken, dass du den Schein hast. Dann gehören dir sechs Millionen.')
+:box('Du bist unschuldig','<b>Dein Ziel:</b> Finde heraus, wer Norbert getötet hat und wer den Schein hat. Aber auch du hast etwas zu verbergen.');
+ return `<h2>Nur für ${nm(me)}</h2>${kopf}<h3>Wo du wirklich warst</h3>${[0,1,2].map(t=>{const L=luegt(D,me,t);return `<div class="card"><h3>${ZEIT[t]}</h3><p>Du warst ${WO(D.pos[t][me])}. ${tat(t)}</p>${L?LIE+tip(D.s[me]===t?TAT[D.tat[me]][4]:D.pos[t][me]===KAM?'':'Niemand Ehrliches hat dich dort gesehen, und bald zeigt eine Spur dorthin.',`Um ${ZEIT[t]} war ich ${WO(D.ali[t][me])}.`):TRUE}</div>`}).join('')}${F_(me)?box('Sonntag früh','Du hast heimlich den Zettel in Großbuchstaben geschrieben. Der Schein steckt jetzt im ausgestopften Hirsch, direkt über euren Köpfen.'):''}<p>Die Tipps sind nur Vorschläge. Ab 23:15 Uhr lagst du wie alle anderen im Schlafraum.</p>${karte([0,1,2].map(t=>[D.pos[t][me]===KAM?'kam':RAUM[D.pos[t][me]],['22','22:30','23'][t]]))}
+<h3>Und sonst?</h3><p>${u?'Sonst bleibst du ehrlich.':'Zu viele Lügen fallen auf.'} In jeder Runde erfährst du, wen du im Dunkeln bemerkt hast. Weißt du etwas nicht, sag: „Daran erinnere ich mich nicht.“</p>${weiter('runde','Weiter zum Spiel')}`},
+runde:()=>{const k=P.step,r=Math.ceil(k/2)-1;if(!k)return lobby();if(k===VO)return vote();if(k===VS)return votes();if(k===FE)return fin();
+ return `${steps(r)}<h2>Runde ${r+1} von 3<br>${ZEIT[r]}</h2>${k%2?`<h3>Deine neuen Hinweise</h3><p>Lies das leise für dich.</p>${priv(r)}${done('Ich habe alles gelesen')}${lead('Spur für alle zeigen')}`:`<h3>${RT[r]}</h3><p>Das sehen jetzt alle.</p>${pub(r)}${mein(r)}${todo(r)}${r===1?paare():''}${duell(r)}<p>Redet etwa zehn Minuten. Dazwischenreden ist erlaubt.</p><details><summary>Meine geheimen Hinweise dieser Runde</summary>${priv(r)}</details>${done('Von mir aus kann es weitergehen')}${lead(r<2?'Alle weiter zu Runde '+(r+2):'Alle weiter zur Abstimmung')}${tafel()}`}${old()}${chef()}`}};
+/* Auflösung: Mörder überführt ab vier von fünf Stimmen, Dieb ab drei von fünf */
+const fin=()=>{const m=D.m,f=D.f,hat=(q,z)=>ALLE.filter(i=>i!==z&&pl(i)?.v?.[q]===z),A=hat(0,m),B_=hat(1,f),mz=A.length>=4,dz=B_.length>=3,Mn=nm(m),Fn=nm(f),wer=l=>l.length?`${und(l.map(nm))} ${l.length>1?'lagen':'lag'} richtig.`:'Niemand lag richtig.';
+ const kopf=mz&&dz?['Die Nachbarn gewinnen',`${Mn} fährt mit der Polizei ins Tal, ${Fn} mit rotem Kopf. Die anderen vier teilen sich sechs Millionen: 1,5 Millionen für jeden.`]:mz?[`Die Nachbarn fangen den Mörder, aber ${Fn} gewinnt das Geld`,`${Mn} ist überführt. ${Fn} schickt euch in zwei Wochen eine Postkarte aus der Karibik. Ohne Absender.`]:dz?[`${Mn} gewinnt`,`Der Schein ist wieder da. Leider kassiert ${Mn} fröhlich mit, denn der Mord bleibt ungeklärt.`]:[`${Mn} und ${Fn} gewinnen`,`Der Mord bleibt ungeklärt, und der Schein bleibt weg. Ihr anderen teilt euch die Rechnung für die Hütte.`];
+ const v=pl(me)?.v||[],st=ALLE.map(i=>ALLE.filter(j=>pl(j)?.v?.includes(i)).length),sau=st.some(x=>x)?ALLE.filter(i=>unb(D,i)&&!st[i]):[];
+ return `<h2>Die Auflösung</h2><p>${fn(m)} hat Norbert getötet. ${fn(f)} hat den Lottoschein gestohlen.</p>${box(kopf[0],kopf[1],'spur')}<div class="card"><p><b>Mord:</b> ${wer(A)} Nötig waren vier von fünf.</p><p><b>Diebstahl:</b> ${wer(B_)} Nötig waren drei von fünf.</p>${v.length&&unb(D,me)?`<p><b>Du hattest</b> ${v[0]===m&&v[1]===f?'beides richtig. Großartig!':v[0]===m?'den Mord gelöst.':v[1]===f?'den Diebstahl gelöst.':'leider beides falsch.'}</p>`:''}${sau.length?`<p><b>Weiße Weste:</b> ${und(sau.map(nm))}. Niemand hat ${sau.length>1?'sie':W(sau[0])?'sie':'ihn'} beschuldigt.</p>`:''}</div>
+<h3>Was wirklich geschah</h3><p>Um 22:30 Uhr verlangte ${Mn} von Norbert den Lottoschein. Norbert lachte nur, und die Dose war noch zu. Da schlug ${Mn} mit der Kuhglocke zu und deckte ihn bis zur Nase zu. Um 23 Uhr schlich ${Fn} in die Kammer. Die Dose war jetzt offen, und Norbert schien zu schlafen. So verschwand der Schein im ausgestopften Hirsch. Er hing die ganze Zeit über euren Köpfen.</p>
+<h3>Die Beweise</h3><div class="card">${[0,1,2].map(t=>`<p><b>${ZEIT[t]}:</b> ${SATZ[t]()}. ${(l=>`Dort ${l.length>1?'waren':'war'} auch ${und(l.map(nm))}.`)(ALLE.filter(i=>i!==(t===1?f:m)&&D.pos[t][i]===[D.X,D.Z,D.Y][t]))}</p>`).join('')}<p>Nur ${Mn} passt zu beiden Spuren des Mörders. Nur ${Fn} passt zur Spur des Diebs und war um 23 Uhr in keinem anderen Raum.</p></div>
+<h3>Wer war wirklich wo?</h3>${ALLE.map(i=>`<div class="card man">${face(i)}<div><h3>${nm(i)}${M_(i)?', Mord':F_(i)?', Diebstahl':''}</h3><p>${[0,1,2].map(t=>`<b>${ZEIT[t]}:</b> ${WO(D.pos[t][i])}`).join('<br>')}</p><p><b>Heimlich:</b> „Ich habe ${TAT[D.tat[i]][0].replace('dein ','mein ').replace('deine ','meine ').replace('obwohl du angeblich aufgehört hast','obwohl ich angeblich aufgehört habe')}.“</p><p><b>Das Kassabuch:</b> ${BUCH[i][4]}</p></div></div>`).join('')}<p>Die Vorwürfe unter Nachbarn aus Runde 2 waren übrigens alle wahr.</p>${me===hi?`<button class="q" data-back="1">Alle einen Schritt zurück</button>`:''}${chef()}`};
+/* Verbindung: GitHub Pages liefert nur die Seite. Die Handys sprechen verschlüsselt über freie Nachrichtendienste.
+   Mehrere unabhängige Wege gleichzeitig, jede Nachricht trägt eine Nummer, die neueste gilt.
+   Verbunden heißt: Hören und Senden hat auf mindestens einem Weg wirklich geklappt. */
+const NET=window.KE_NET||{ntfy:['https://ntfy.adminforge.de','https://ntfy.hostux.net','https://ntfy.envs.net','https://ntfy.sh'],mqtt:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']};
+let secret='',ln=null,here={};
+const b64=u=>btoa(String.fromCharCode(...u)),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hangup=()=>{if(!ln)return;ln.dead=1;ln.nt.forEach(n=>{n.es?.close();clearTimeout(n.tm)});ln.mq.forEach(m=>{try{m.end(true)}catch(e){}});ln=null};
+const netTxt=()=>{const e=$('net');if(!e)return;const on=ln&&ln.up.size;e.className='net'+(on?' on':'');if(on)e.textContent='Mit den anderen verbunden';else e.innerHTML='Verbindung wird aufgebaut … <button class="q" data-redo="1">Neu versuchen</button>'};
+const pack=async(L,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},L.key,new TextEncoder().encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
+const take=async(L,t)=>{try{const u=un(t),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},L.key,u.slice(12))));if(!L.dead&&L===ln)merge(o)}catch(e){}};
+const merge=o=>{if(o.i!==undefined&&ALLE.includes(o.i)&&!here[o.i]){here[o.i]=1;document.querySelectorAll('[data-on]').forEach(e=>e.innerHTML=onTxt())}if(o.k==='s'){if(o.ver>P.ver&&o.step>=0&&o.step<=FE)apply(o)}
+ else if(o.k==='p'&&ALLE.includes(o.i)&&o.n>(P.pl[o.i]?.n||0)){P.pl[o.i]={g:o.g||0,n:o.n,ready:o.ready,v:(o.v||[]).filter(x=>ALLE.includes(x)),why:String(o.why||'')};if(o.i===me&&pl(me)?.v.length){P.v=P.pl[me].v;P.why=P.pl[me].why}keep();if(P.t==='runde'&&P.step>VO)sacht();else document.querySelectorAll('[data-st]').forEach(e=>e.innerHTML=waitTxt())}};
+// Neuer Stand vom Gastgeber: Schritt, Fallnummer, Namen
+const apply=o=>{const g=o.g||0,neuF=g!==P.g,n=Array.isArray(o.n)&&o.n.length===PN?o.n.map(x=>String(x).slice(0,12)):P.n,um=n.join('|')!==P.n.join('|'),ch=neuF||o.step!==P.step;if(neuF)Object.assign(P,frisch());Object.assign(P,{ver:o.ver,step:o.step,g,n});if(neuF||um)setup();if(ch)arrive();else if(um)sacht();else keep()};
+// Neu zeichnen, aber niemandem beim Tippen das Feld wegnehmen
+const tippt=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),sacht=()=>{if(tippt()){spaet=1;keep()}else draw(scrollY)};
+const arrive=()=>{P.t='runde';P.ho=0;draw();try{navigator.vibrate?.(200)}catch(e){}};
+const state=()=>({k:'s',ver:P.ver,step:P.step,g:P.g,c:P.c,n:P.n}),self=()=>({k:'p',i:me,...P.pl[me]});
+const out=async(o,only)=>{const L=ln;if(!L?.key)return;const t=await pack(L,o),sub=o.k==='s'?'s':o.k==='h'?'h'+o.i:'p'+o.i;L.nt.forEach(n=>{if(!only||only===n)post(L,n,t,0)});L.mq.forEach(m=>{if(!only||only===m)m.publish(L.id+'/'+sub,t,{qos:1,retain:true},e=>{if(!e&&m.connected){L.up.add(m);netTxt()}})})};
+const post=(L,n,t,k)=>fetch(n.u+'/'+L.id,{method:'POST',body:t}).then(q=>{if(!q.ok)throw 0;n.ok=1;mark(L,n)}).catch(()=>{n.ok=0;mark(L,n);if(k<4&&!L.dead)setTimeout(()=>post(L,n,t,k+1),2000*(k+1))});
+const mark=(L,n)=>{n.open&&n.ok?L.up.add(n):L.up.delete(n);if(!L.dead)netTxt()};
+const resend=only=>{out({k:'h',i:me},only);if(me===hi&&P.ver)out(state(),only);if(P.pl[me]?.n)out(self(),only)};
+const go=o=>{apply({...state(),...o,ver:Math.max(P.ver+1,Date.now())});out(state())};
+const mine=o=>{const p=pl(me)||{};P.pl[me]={ready:-1,v:[],why:'',...p,...o,g:P.g,n:Math.max((P.pl[me]?.n||0)+1,Date.now())};keep();out(self())};
+const listen=(L,n)=>{if(L.dead||!L.id)return;n.es?.close();const es=n.es=new EventSource(n.u+'/'+L.id+'/sse?since=all');es.onopen=()=>{n.open=1;mark(L,n);if(!n.sent||!n.ok){n.sent=1;resend(n)}};es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.message)take(L,m.message)}catch(x){}};es.onerror=()=>{es.close();if(n.es!==es)return;n.open=0;mark(L,n);clearTimeout(n.tm);n.w=Math.min(30000,(n.w||2000)*2);n.tm=setTimeout(()=>listen(L,n),n.w)}};
+const wake=()=>ln?.nt.forEach(n=>{n.w=0;listen(ln,n)});
+const connect=async sec=>{hangup();secret=sec;const L=ln={up:new Set,mq:[],nt:NET.ntfy.map(u=>({u})),dead:0};here={};netTxt();if(!window.crypto?.subtle)return;
+ const h=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t+sec)));L.id='krimi'+GAME.id+[...await h('raum')].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('');L.key=await crypto.subtle.importKey('raw',await h('schluessel'),'AES-GCM',false,['encrypt','decrypt']);if(L.dead)return;
+ L.nt.forEach(n=>listen(L,n));if(document.readyState!=='complete')await new Promise(q=>addEventListener('load',q,{once:true}));if(L.dead||!window.mqtt)return;
+ L.mq=NET.mqtt.map(u=>{const m=mqtt.connect(u,{clientId:'ke'+Math.random().toString(36).slice(2,12),clean:true,reconnectPeriod:4000,connectTimeout:12000,keepalive:30});m.on('connect',()=>{m.subscribe(L.id+'/#',{qos:1},()=>resend(m))});m.on('close',()=>{L.up.delete(m);if(!L.dead)netTxt()});m.on('error',()=>{});m.on('message',(_,p)=>take(L,p.toString()));return m})};
+// Nach dem Aufwecken des Handys sofort den neuesten Stand holen
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ln){wake();ln.mq.forEach(m=>{if(!m.connected)try{m.reconnect()}catch(e){}});awake()}});
+addEventListener('online',()=>{wake()});
+let lock=null;const awake=()=>{if(lock||!navigator.wakeLock)return;navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)},()=>{})};
+const boot=()=>{if(code&&location.hash==='#'+code)return true;if(open(location.hash))return true;if(location.hash.startsWith('#spiel-')){hangup();code='';bad=roh(location.hash)?'Dieser Link gehört zu einem anderen Krimi. Öffne ihn bitte noch einmal aus der Nachricht.':'Dieser Link ist unvollständig. Lass dir bitte einen neuen schicken.';draw();return true}return false};
+document.addEventListener('input',e=>{const t=e.target;if(code&&eigen(t))return keep();const m=/^([nr])(\d)$/.exec(t.id);if(m&&m[1]==='r'){(P.dn??=[...N])[m[2]]=t.value;return keep()}if(m){H.n[m[2]]=t.value;$('hi').innerHTML=roleOpt()}else if(t.id==='hi')H[t.id]=t.value;else if(t.id==='note'||t.id==='why'){P[t.id]=t.value;return keep()}else return;put(HK,H)});
+// Enter springt ins nächste Namensfeld
+document.addEventListener('keydown',e=>{const m=/^([nr])(\d)$/.exec(e.target.id||'');if(m&&e.key==='Enter'){e.preventDefault();const f=$(m[1]+(+m[2]+1));f?f.focus():e.target.blur()}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(spaet&&code&&!tippt())draw(scrollY)},450));
+document.addEventListener('toggle',e=>{const k={hp:'ho',td:'to'}[e.target.id];if(k&&P&&code){P[k]=e.target.open?1:0;keep()}},true);
+const tapRoom=k=>{if(P.t==='karte'){room=k;draw(scrollY)}};
+document.addEventListener('keydown',e=>{const r=e.target.closest?.('[data-room]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapRoom(r.dataset.room)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-room]');if(g&&P)return tapRoom(g.dataset.room);const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(code)awake();
+// Weiterschalten gilt für alle, darum braucht es zwei getrennte Tipps
+if(d.lead&&d.ok&&Date.now()-d.ok<600)return;
+if(d.lead&&!d.ok){d.ok=Date.now();const f=ALLE.filter(i=>!isReady(i)).length;b.textContent=P.step===VS?'Haben alle vorgelesen? Dann nochmal tippen':f?`Es ${f>1?'fehlen':'fehlt'} noch ${f}. Trotzdem weiter? Nochmal tippen`:'Alle Handys springen weiter. Nochmal tippen';return}
+if(d.fresh&&d.ok&&Date.now()-d.ok<600)return;
+if(d.fresh&&!d.ok){d.ok=Date.now();b.textContent='Wirklich alles neu? Nochmal tippen';return}
+if(d.tab){P.t=d.tab;draw()}
+else if(d.lead||d.back){if(me===hi)go({step:Math.max(0,Math.min(FE,P.step+(d.lead?1:-1)))})}
+else if(d.fresh){if(me===hi)go({step:0,g:P.g+1})}
+else if(d.names){if(me!==hi)return;const a=(P.dn||N).map(x=>x.trim()),f=check(a);if(f){$('rm').textContent=f[0];$('r'+f[1]).focus();return}P.dn=null;go({n:a});draw(scrollY);$('rm').textContent='Die Namen sind bei allen geändert.'}
+else if(d.ready){mine({ready:P.step});draw(scrollY)}
+else if(d.redo){connect(secret);draw(scrollY)}
+else if(d.v){const k=+d.v[0],i=+d.v[1];P.v=WAHL.map((_,q)=>q===k?i:P.v[q]===i?-1:P.v[q]??-1);draw(scrollY)}
+else if(d.cast){const k=WAHL.findIndex((_,q)=>!ALLE.includes(P.v[q]));if(k>=0){$('msg').textContent='Es fehlt noch eine Antwort: '+WAHL[k].h;$('w'+k).scrollIntoView({block:'start'});return}if(!P.why.trim())return $('msg').textContent='Bitte schreib noch eine kurze Begründung.';mine({v:P.v,why:P.why.trim().slice(0,400),ready:VO});draw()}
+else if(d.recast){mine({v:[],why:'',ready:-1});draw()}
+else if(d.make){const f=check(H.n);if(f){$('msg').textContent=f[0];$('n'+f[1]).focus();return}if(H.hi===''){$('msg').textContent='Bitte wähle aus, wer du selbst bist.';$('hi').focus();return}H.n=H.n.map(x=>x.trim());H.q={n:[...H.n],s:[...H.n],c:'0',hi:H.hi,seed:1+Math.floor(Math.random()*2e9)};H.edit=0;draw()}
+else if(d.edit){H.edit=1;draw()}
+else if(d.cancel){H.edit=0;H.n=[...H.q.s];H.hi=H.q.hi;draw()}
+else if(d.clear){if(!d.ok){d.ok=1;b.textContent='Wirklich alle löschen? Nochmal tippen';return}H.n=leer();H.hi='';draw(scrollY)}
+else if(d.open)open(linkCode(H.q,+d.open));
+else if(d.home)heim();
+else if(d.qr)qrAuf(+d.qr);
+else if(d.qrzu)qrZu();
+else if(d.qrbild)qrBild(+d.qrbild);
+else if(d.copy){const Q=cur(),i=+d.copy,t=msg(Q,i),f=()=>$('cm').textContent='Kopieren hat nicht geklappt. Nimm bitte die WhatsApp-Taste.';try{navigator.clipboard.writeText(t).then(()=>{$('cm').textContent='Nachricht für '+Q.s[i]+' ist kopiert.';b.textContent='Kopiert'},f)}catch(x){f()}}
+else if(d.paste){if(!open($('paste').value))$('pm').textContent='Darin steckt kein Link für diesen Krimi.'}
+});
+// Zurück-Taste des Handys: vom Spiel zur Startseite und wieder hin
+addEventListener('popstate',()=>{if(!boot()&&code)heim()});
+if(!boot())draw();
+
+}
+</script></body></html>

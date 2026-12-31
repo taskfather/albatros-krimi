@@ -1,0 +1,28 @@
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 var(--text);overflow-x:clip;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--kopf);line-height:1.12;text-wrap:balance}h1{font-size:clamp(40px,12vw,60px);font-weight:800;margin:0 0 .3em}h2{font-size:clamp(28px,8vw,38px);margin:0 0 .4em}h3{font-size:23px;margin:1.5em 0 .4em}
+p{margin:0 0 .8em}main{max-width:680px;margin:auto;padding:22px 18px 120px}
+button,.btn{font:700 20px/1.25 var(--text);min-height:56px;padding:12px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+button.go,button.mine{background:var(--hot);width:100%;font-size:22px;min-height:64px;margin-top:14px}button.wide{width:100%;margin-top:12px}button.q{background:none;text-decoration:underline;padding-inline:0;display:block;margin-top:8px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;padding-top:15px}.card button{width:100%;margin-top:8px;background:#fff;border:2px solid var(--line)}.card button.mine{background:var(--hot);border:0}
+a.zur{color:var(--ink);display:inline-block;min-height:44px;padding-top:9px;margin-top:20px}
+:focus-visible{outline:3px solid #0d6e9e;outline-offset:3px}
+input,select,textarea{font:400 20px/1.4 var(--text);width:100%;min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;margin-bottom:14px}label span{display:block;margin-bottom:5px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}.card h3{margin:0 0 .3em}.card p:last-child{margin-bottom:0}.card.me{background:#fff;border:3px solid var(--ink)}
+.man{display:grid;grid-template-columns:44px 1fr;gap:14px}.man svg{width:44px}.mot{color:var(--soft);font-size:18px}.ein{color:#a5260f}
+.soft{color:var(--soft)}.msg{min-height:1.4em;font-weight:700;color:#a5260f;margin-top:10px}
+.hero{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;margin-bottom:16px}.hero svg{width:76px}.hero h2{margin:0 0 .1em}.hero p{margin:0}
+.chat{background:#d9f7e4;border-radius:4px 18px 18px 18px;padding:14px 18px;margin:0 28px 0 0}.chat b{color:#1c6b45}.chat p{margin:4px 0 0}
+dl{margin:0 0 .8em}dt{font-weight:700;color:#a5260f}dd{margin:0 0 10px}ol{margin:0;padding-left:1.2em}li+li{margin-top:10px}
+.bd{display:inline-block;margin:0 0 .5em;padding:5px 13px;border-radius:99px;font-weight:700;font-size:18px;color:#fff}.card p.bd:last-child{margin:0}.bd.w{background:#1c6b45}.bd.l{background:#b92b12}.bd.f{background:#7a5200}
+.map{display:block;width:100%;max-width:520px;margin:16px auto}.map text{font:700 14px var(--text);text-anchor:middle}.map [data-room]{cursor:pointer}
+.sus{width:100%;display:grid;grid-template-columns:44px 1fr;gap:12px;text-align:start;font-weight:400;margin:8px 0;align-items:center}.sus svg{width:44px}.sus b{display:block;font-size:21px}.sus.on{background:var(--hot)}
+.steps{display:flex;gap:6px;margin:0 0 16px}.steps i{flex:1;height:7px;background:#ddd3c2;border-radius:4px}.steps i.on{background:var(--ink)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:9px}
+.net{margin:0 0 14px;font-size:17px;color:var(--soft)}.net::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#d6452b;margin-right:8px}.net.on::before{background:#1fa35c}.net .q{display:inline;min-height:44px;font-size:17px;padding:0;margin:0}.ok{font-weight:700;font-size:22px;margin-top:16px}.st{margin-top:12px;color:var(--soft)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,auto);background:var(--ink);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));gap:3px}#nav[hidden]{display:none}#nav button{padding:8px 1px;font-size:clamp(14px,4.4vw,17px);white-space:nowrap;background:none;color:#fff;border-radius:9px}#nav [aria-current]{background:var(--hot);color:var(--ink)}
+#pic{display:block;width:100%;height:min(44vh,390px)}#pic.small{height:84px}
+#qr{width:min(100vw - 20px,480px);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:18px;padding:20px 16px;color:var(--ink);text-align:center}#qr::backdrop{background:#0c1220e6}#qr canvas{display:block;width:100%;max-width:min(400px,62dvh);margin:0 auto 10px;image-rendering:pixelated}
+@media (max-width:350px){.man h3{font-size:20px}.man{gap:10px}.card{padding:15px}}[data-on]{margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

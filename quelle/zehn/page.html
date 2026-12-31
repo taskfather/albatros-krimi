@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Kein Empfang</title>
+<meta name="claude:search" content="Krimi-Partyspiel auf Deutsch für fünf Männer und fünf Frauen mit zehn verbundenen Handys, etwa anderthalb Stunden. Der Gastgeber trägt die Namen ein, schickt jedem einen geheimen Link, schaltet für alle weiter und kann neu starten. Eine moderne Yacht ohne Internet, einer oder zwei sind heimlich die Täter. Mit Schiffsplan, drei Runden, Notizbuch, Abstimmung und Auflösung. Auch: Mörderspiel, Krimidinner, ähnlich wie Werwolf.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0c1b2a">
+<meta property="og:title" content="Kein Empfang"><meta property="og:description" content="Ein Krimi für zehn. Dein Link ist geheim, zeig ihn niemandem.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Outfit:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0c1b2a;--card:#eaf3fa;--hot:#ff5a36;--soft:#4a6075}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+#qr{width:min(100vw - 20px,480px);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:18px;padding:20px 16px;color:var(--ink);text-align:center}#qr::backdrop{background:#0c1b2ae6}#qr canvas{display:block;width:100%;max-width:min(400px,62dvh);margin:0 auto 10px;image-rendering:pixelated}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance}h1{font-size:clamp(42px,12vw,60px);font-weight:800;margin:0 0 .3em}h2{font-size:clamp(29px,8vw,38px);margin:0 0 .4em}h3{font-size:23px;margin:1.5em 0 .4em}
+p{margin:0 0 .8em}main{max-width:680px;margin:auto;padding:22px 18px 120px}
+button,.btn{font:700 20px/1.25 Figtree,system-ui,sans-serif;min-height:56px;padding:12px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+button.go,button.mine,main>a.btn{background:var(--hot);width:100%;font-size:22px;min-height:64px;margin-top:14px}button.wide{width:100%;margin-top:12px}button.q{background:none;text-decoration:underline;padding-inline:0;display:block;margin-top:8px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;padding-top:15px}.card button{width:100%;margin-top:8px;background:#cfe0ee}.card button.mine{background:var(--hot)}main>a.btn{color:var(--ink);padding-top:18px;margin-bottom:14px}
+:focus-visible{outline:3px solid #0a7ea4;outline-offset:3px}
+input,select,textarea{font:500 20px/1.4 Figtree,system-ui,sans-serif;width:100%;min-height:56px;padding:10px 12px;border:2px solid #9db6ca;border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;margin-bottom:14px}label span{display:block;margin-bottom:5px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}.card h3{margin:0 0 .3em}.card p:last-child{margin-bottom:0}.card.me{background:#fff;border:3px solid var(--ink)}
+.man{display:grid;grid-template-columns:44px 1fr;gap:14px}.man svg{width:44px}.mot{color:var(--soft);font-size:18px}.ein{color:#b3300f}
+.zoff{background:#ffe4dc}.soft{color:var(--soft)}.msg{min-height:1.4em;font-weight:700;color:#b3300f;margin-top:10px}
+.hero{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;margin-bottom:16px}.hero svg{width:76px}.hero h2{margin:0 0 .1em}.hero p{margin:0}
+.chat{background:#d9f7e4;border-radius:4px 18px 18px 18px;padding:14px 18px;margin:0 28px 0 0}.chat b{color:#1c6b45}.chat p{margin:4px 0 0}
+dl{margin:0 0 .8em}dt{font-weight:800;color:#b3300f}dd{margin:0 0 10px}ol{margin:0;padding-left:1.2em}li+li{margin-top:10px}
+.bd{display:inline-block;margin:0 0 .5em;padding:5px 13px;border-radius:99px;font-weight:800;font-size:18px;color:#fff}.card p.bd:last-child{margin:0}.bd.w{background:#1c6b45}.bd.l{background:#c02a10}.bd.f{background:#7a5200}
+.map{display:block;width:100%;max-width:520px;margin:16px auto}.map text{font:700 14px Figtree,system-ui,sans-serif;text-anchor:middle;fill:#0c1b2a}.map .s{font-size:13px;font-weight:600}.map .r{fill:#b3300f;font-size:14px}.map .c,.map .l{text-anchor:start}.map [data-room]{cursor:pointer}
+.sus{width:100%;display:grid;grid-template-columns:44px 1fr;gap:12px;text-align:start;font-weight:400;margin:8px 0;align-items:center}.sus svg{width:44px}.sus b{display:block;font-size:21px}.sus em{font-style:normal;font-weight:700;color:var(--soft)}.sus.m1 em{color:#c02a10}.sus.m2 em{color:#1c6b45}.sus.on{background:var(--hot)}
+.steps{display:flex;gap:6px;margin:0 0 16px}.steps i{flex:1;height:7px;background:#cfe0ee;border-radius:4px}.steps i.on{background:var(--hot)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:9px}
+.net{margin:0 0 14px;font-size:17px;color:var(--soft)}.net::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hot);margin-right:8px}.net.on::before{background:#1fa35c}.net .q{display:inline;min-height:44px;font-size:17px;padding:0;margin:0}.ok{font-weight:800;font-size:22px;margin-top:16px}.st{margin-top:12px;color:var(--soft)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,auto);background:var(--ink);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));gap:3px}#nav[hidden]{display:none}#nav button{padding:8px 1px;font-size:clamp(14px,4.4vw,17px);white-space:nowrap;background:none;color:#fff;border-radius:9px}#nav [aria-current]{background:var(--hot);color:var(--ink)}
+#pic{display:block;width:100%;height:min(44vh,390px);background:#8fdcea}#pic.small{height:84px}
+@media (max-width:350px){.man h3{font-size:20px}.man{gap:10px}.card{padding:15px}}[data-on]{margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="pic" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Eine moderne Yacht vor einer Steilküste, ohne Empfang">
+<defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3e0"/><stop offset="1" stop-color="#d5f3f6"/></linearGradient></defs>
+<path fill="url(#h)" d="M-400-300h1200v560H-400z"/><circle cx="66" cy="54" r="24" fill="#fff3b8"/>
+<path fill="#e9dcc3" d="M-400 60l130 10 40 30 90-20 60 50 30 70H-400z"/><path fill="#e9dcc3" d="M250 190l24-70 44-28 40 12 60-54 80 20 80-40 222 10v150z"/><path fill="#cdb894" d="M318 92l40 12-20 86h-44zM418 50l80 20-30 120h-70zM-230 100l90-20-30 110h-80z"/><path fill="#5f9a52" d="M250 122l68-34 44 10 56-52 84 18 78-38 222 6v14l-220-6-80 40-82-20-60 54-42-12-44 28zM-400 52l132 10 40 28 90-20 60 48-60-34-90 20-42-30-130-10z"/>
+<path fill="#17a2bc" d="M-400 184h1200v90H-400z"/><path fill="#0f86a3" d="M-400 214q50-9 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v60H-400z"/>
+<path fill="#0c1b2a" d="M60 170h290q-8 38-40 50H104q-34-14-44-50z"/><path fill="#fff" d="M52 158h306l-8 18H62z"/><path fill="#ff5a36" d="M62 176h288l-2 6H64z"/>
+<path fill="#fff" d="M108 132h196l18 26H96z"/><path fill="#0c1b2a" d="M118 138h180l10 13H110z"/><path fill="#fff" d="M136 106h128l22 26H126z"/><path fill="#0c1b2a" d="M145 112h112l12 14H138z"/><path fill="#dbe7ef" d="M160 92h74l14 14h-96z"/>
+<path stroke="#0c1b2a" stroke-width="3" d="M190 92V62M176 70h28"/><g stroke="#0c1b2a" stroke-width="3" fill="none"><path d="M204 52a10 10 0 0110-10M202 44a18 18 0 0114-12"/></g><path stroke="#d6452b" stroke-width="5" d="M196 30l28 28M224 30l-28 28"/>
+<g fill="#cfe0ee"><circle cx="122" cy="198" r="5"/><circle cx="150" cy="198" r="5"/><circle cx="178" cy="198" r="5"/><circle cx="238" cy="198" r="5"/><circle cx="266" cy="198" r="5"/><circle cx="294" cy="198" r="5"/></g>
+<path fill="#0f86a3" opacity=".75" d="M-400 222q40-8 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v52H-400z"/></svg>
+<main id="app"></main><nav id="nav" aria-label="Bereiche" hidden></nav>
+<dialog id="qr"></dialog>
+<script src="../mqtt.min.js" defer></script><script src="../qrcode.min.js" defer></script>
+<script>
+{
+/*CODE*/
+}
+</script></body></html>
